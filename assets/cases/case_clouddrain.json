@@ -1,0 +1,392 @@
+{
+  "id": "case_clouddrain",
+  "title": "Cloud Drain",
+  "shortDescription": "Crypto Mining via Stolen Cloud Credentials",
+  "difficulty": "medium",
+  "theme": "Cloud Resource Hijacking",
+  "estimatedDuration": "30\u201340 min",
+  "caseNumber": "2004",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "A startup received an AWS bill of \u20b914.2 lakh for a single month \u2014 60x their usual spend.\n\nSomeone had spun up 47 high-performance GPU instances in three regions and was running cryptocurrency mining software around the clock.\n\nThe AWS root credentials were leaked. But by who \u2014 and how?",
+    "missionText": "Your Mission:\n\n\u203a Trace how the credentials were leaked\n\n\u203a Identify who accessed and misused them\n\n\u203a Collect at least 3 correct evidences\n\n\u203a Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "ketan_s",
+      "name": "Ketan S",
+      "role": "Backend Developer",
+      "department": "Startup \u2014 Engineering Team",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "103.55.77.12 \u2014 AWS API calls traced",
+        "deviceUsage": "KETAN-LAPTOP \u2014 personal machine",
+        "locationTrace": "Bengaluru \u2014 home network",
+        "vpnCheck": "VPN used \u2014 exit node traced"
+      },
+      "profileNotes": "Pushed AWS root credentials to a public GitHub repo 3 months ago inside a .env file. Instead of immediately rotating the credentials, he quietly removed the commit. A bot scraped the credentials within 8 minutes of the push. Ketan then used the still-valid credentials himself to mine crypto from home.",
+      "image": "assets/avatars/ketan_s.png",
+      "description": "Ketan S is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "bot_scraper",
+      "name": "Automated Credential Bot",
+      "role": "GitHub Secret Scanner \u2014 Malicious",
+      "department": "External \u2014 Unknown Operator",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "Multiple \u2014 rotating exit nodes",
+        "deviceUsage": "Automated \u2014 not a human",
+        "locationTrace": "Unknown \u2014 global",
+        "vpnCheck": "Tor detected"
+      },
+      "profileNotes": "Scraped the credentials within 8 minutes of the GitHub push. However the mining activity began 11 days later \u2014 suggesting the human actor (Ketan S) used the credentials himself rather than the bot operator.",
+      "image": "assets/avatars/bot_scraper.png",
+      "description": "Automated Credential Bot is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "devops_lead",
+      "name": "Prerna A",
+      "role": "DevOps Lead",
+      "department": "Startup \u2014 Infrastructure",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.0.3.5 \u2014 internal",
+        "deviceUsage": "PRERNA-WS \u2014 office machine",
+        "locationTrace": "Startup Office, Bengaluru",
+        "vpnCheck": "Corporate VPN"
+      },
+      "profileNotes": "Had legitimate AWS access but only to staging environments. No GPU instance provisioning rights. No activity outside business hours.",
+      "image": "assets/avatars/devops_lead.png",
+      "description": "Prerna A is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "ex_intern",
+      "name": "Aman V",
+      "role": "Former Intern",
+      "department": "Startup \u2014 Formerly Engineering",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "49.40.88.33 \u2014 home network",
+        "deviceUsage": "Personal laptop \u2014 no company access",
+        "locationTrace": "Hyderabad",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Internship ended 5 months ago. AWS access revoked on last day. No activity under his credentials since then.",
+      "image": "assets/avatars/ex_intern.png",
+      "description": "Aman V is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "chat_git_commit",
+          "label": "oops pushed .env with keys, removing now",
+          "sender": "Ketan S (GitHub commit message)",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Git commit message from 3 months ago. Ketan pushed AWS_ACCESS_KEY and AWS_SECRET_KEY in a .env file then immediately deleted the commit \u2014 but GitHub history retains the data, and a scraper had already captured it within 8 minutes.",
+          "pointsToSuspect": "ketan_s"
+        },
+        {
+          "id": "chat_bill_shock",
+          "label": "Why is our AWS bill \u20b914 lakh?? Who authorized GPU instances??",
+          "sender": "Prerna A (internal Slack)",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Prerna's message when the bill alert fired. She immediately raised the alarm and began the investigation. Not involved in the breach.",
+          "pointsToSuspect": null
+        },
+        {
+          "id": "chat_mining_config",
+          "label": "user_data: #!/bin/bash\napt install -y xmrig\nxmrig --config /tmp/pool.conf",
+          "sender": "AWS Instance Launch Script",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "User data script embedded in all 47 GPU instance launches. Installs XMRig \u2014 a Monero mining tool \u2014 immediately on boot. The pool config points to a mining pool wallet traced to Ketan S.",
+          "pointsToSuspect": "ketan_s"
+        },
+        {
+          "id": "chat_ex_intern",
+          "label": "aman left 5 months ago but he used to handle AWS stuff. maybe check him?",
+          "sender": "Prerna A (internal Slack, to security team)",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Prerna A flagged Aman V, a former intern, as a potential suspect during the initial investigation. Aman did handle AWS configurations during his internship. However, his IAM access was fully revoked on his last day \u2014 confirmed by the IAM policy audit log. The breach used root credentials from the .env file, not IAM keys. Aman never had access to root credentials.",
+          "pointsToSuspect": "ex_intern",
+          "irrelevantReason": "Aman V's access was revoked on departure and he never had root credentials. The breach used the root access key committed to GitHub by Ketan S."
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_cloudtrail",
+          "label": "aws_cloudtrail_log.json",
+          "detail": "AWS CloudTrail event log covering the 4-hour mining deployment window. First API call at 02:11:33 AM: DescribeRegions \u2014 a standard enumeration call made before multi-region deployment. This is followed by 47 RunInstances calls between 02:14 AM and 02:18 AM, spread across us-east-1 (15 instances), eu-west-1 (16 instances), and ap-south-1 (16 instances). All calls use the root account access key \u2014 not an IAM role \u2014 confirming the leaked .env credentials were used directly. Each instance was launched with a user-data script that installs XMRig on boot. The EC2 instance type p3.8xlarge costs $12.24/hour per instance \u2014 47 instances running for 30 days produces a bill of approximately \u20b914.2 lakh at current exchange rates, matching the actual bill received. Post-launch calls show TerminateInstances was never called \u2014 the instances ran until AWS automatically suspended the account for billing threshold breach.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "metadata": {
+            "size": "2.1 MB",
+            "modifier": "AWS CloudTrail",
+            "modifiedAt": "Auto-generated"
+          }
+        },
+        {
+          "id": "file_gitleak",
+          "label": "github_secret_scan_report.txt",
+          "detail": "GitHub secret scanning incident report for repository ketan-sharma-dev/startup-backend. At 11:14:07 PM, commit hash a3f9b21 was pushed containing a .env file with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in plaintext. GitHub's automated secret scanner detected the credentials at 11:23:44 PM \u2014 9 minutes and 37 seconds after the push \u2014 and sent an email alert to the repository owner. Ketan had already force-deleted the commit at 11:15:02 PM \u2014 48 seconds after the push. However, git history is immutable on GitHub's servers until a DMCA-level purge is requested; the commit remained accessible via the reflog endpoint for 24 hours. An automated credential harvester operated by a threat intelligence firm scraped the commit at 11:22:51 PM \u2014 51 seconds before GitHub's own scanner fired. The AWS credentials were valid and unrestricted. Ketan never rotated them, never filed a GitHub security incident report, and never contacted AWS to invalidate the key.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "metadata": {
+            "size": "0.2 MB",
+            "modifier": "GitHub Security",
+            "modifiedAt": "3 months prior"
+          }
+        },
+        {
+          "id": "file_wallet_trace",
+          "label": "mining_wallet_analysis.pdf",
+          "detail": "Blockchain forensics report on the XMRig mining pool wallet used across all 47 GPU instances. The wallet address bc1q...7x4z received 0.847 XMR (approximately \u20b91.8 lakh at the time) over the 30-day mining window. Monero's privacy features obscure sender and receiver by default, but the wallet's payout address was configured to auto-forward earnings to a centralised exchange (WazirX) for INR conversion. The exchange's KYC records \u2014 obtained via law enforcement request \u2014 identify the account owner as Ketan Sharma, PAN card matching Ketan S's employment record. The exchange account was created 3 days before the mining campaign launched, suggesting the infrastructure was planned in advance. Two withdrawal transactions totalling \u20b91.76 lakh were made to a UPI account linked to Ketan S's registered mobile number.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "metadata": {
+            "size": "1.1 MB",
+            "modifier": "Blockchain Forensics",
+            "modifiedAt": "Post-incident"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_vpn_trace",
+        "label": "vpn_exit_node_trace.txt",
+        "detail": "VPN subscriber records obtained via law enforcement subpoena to a commercial VPN provider. The exit node IP 103.55.77.12 \u2014 from which all AWS API calls were made \u2014 is operated by this provider. Subscriber records for the account assigned this exit node show the username ketan.sharma.dev@gmail.com, matching Ketan S's personal developer email confirmed by colleagues. The account was activated 2 days before the mining campaign. Payment was made using a prepaid card, but the card was purchased via a UPI transaction from Ketan S's registered bank account. The VPN session covering the AWS API calls was initiated from the subscriber's home broadband IP \u2014 115.240.88.91 \u2014 which is registered to a residential BSNL account in Ketan S's name at his known address in Bengaluru. The VPN was intended to mask the origin but the subscription trail leads directly back to him.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "ketan_s",
+        "unlockedByMinigame": "vpn_decode",
+        "metadata": {
+          "size": "0.3 MB",
+          "modifier": "VPN Provider (subpoena)",
+          "modifiedAt": "Post-incident"
+        }
+      },
+      "minigame": {
+        "id": "vpn_decode",
+        "type": "ip_trace",
+        "title": "Trace the AWS API Origin",
+        "hint": "Find the VPN exit node used to make the fraudulent AWS API calls.",
+        "solution": "103.55.77.12",
+        "decoys": [
+          "45.33.11.8",
+          "103.55.77.12",
+          "172.217.0.1",
+          "198.51.100.4",
+          "10.0.0.1"
+        ],
+        "maxHints": 3,
+        "hints": [
+          "The IP starts with 103.",
+          "Second octet is 55, third is 77.",
+          "The full IP is 103.55.77.12"
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_vpn_trace",
+          "message": "BREAKTHROUGH \u2014 vpn_exit_node_trace.txt confirmed. The VPN account is registered to Ketan S's personal email and paid from his bank account. The AWS attack is traced to him."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_timing",
+          "label": "Leak to Launch Timeline",
+          "detail": "Credentials leaked via GitHub at 11:14 PM. Bot scraped them at 11:22 PM. Mining activity began 11 days later at 2:00 AM \u2014 suggesting a human who knew the credentials were valid used them deliberately, not the bot.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "rows": [
+            {
+              "key": "Credential Leak",
+              "value": "11:14 PM (3 months ago)",
+              "highlight": true
+            },
+            {
+              "key": "Bot Scrape",
+              "value": "11:22 PM \u2014 8 minutes later"
+            },
+            {
+              "key": "Mining Launch",
+              "value": "11 days later \u2014 2:00 AM",
+              "highlight": true
+            },
+            {
+              "key": "Key Rotated?",
+              "value": "Never \u2014 still valid at launch",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "id": "meta_instance_count",
+          "label": "GPU Instance Spread",
+          "detail": "47 p3.8xlarge instances across 3 AWS regions \u2014 designed to stay under each region's default vCPU limit to avoid triggering automatic AWS abuse detection. Shows awareness of AWS internal thresholds \u2014 someone with cloud knowledge.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "rows": [
+            {
+              "key": "Instances",
+              "value": "47 \u00d7 p3.8xlarge GPU"
+            },
+            {
+              "key": "Regions Used",
+              "value": "us-east-1, eu-west-1, ap-south-1"
+            },
+            {
+              "key": "Per-Region Count",
+              "value": "15/16/16 \u2014 just under vCPU limits",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_api_calls",
+          "label": "AWS API Call Origin",
+          "detail": "All 47 RunInstances API calls originated from IP 103.55.77.12 \u2014 a commercial VPN exit node. The same IP was used for all subsequent instance management calls. VPN subscriber records link it to Ketan S.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ketan_s",
+          "rows": [
+            {
+              "key": "API Origin IP",
+              "value": "103.55.77.12",
+              "highlight": true
+            },
+            {
+              "key": "VPN Service",
+              "value": "Commercial VPN \u2014 subscriber traced",
+              "highlight": true
+            },
+            {
+              "key": "Calls Made",
+              "value": "47 RunInstances + 200+ management calls"
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+  "timeline": [
+    {
+      "time": "3 Months Prior \u2014 11:14 PM",
+      "title": "Credentials Pushed to GitHub",
+      "description": "Ketan S commits .env file with AWS root keys",
+      "severity": "critical"
+    },
+    {
+      "time": "11:22 PM",
+      "title": "Bot Scrapes Credentials",
+      "description": "Automated scraper captures keys 8 minutes after push",
+      "severity": "high"
+    },
+    {
+      "time": "11:23 PM",
+      "title": "Commit Deleted",
+      "description": "Ketan removes the commit \u2014 but never rotates the keys",
+      "severity": "high"
+    },
+    {
+      "time": "11 Days Later \u2014 2:00 AM",
+      "title": "Mining Campaign Launched",
+      "description": "47 GPU instances spun up across 3 AWS regions",
+      "severity": "critical"
+    },
+    {
+      "time": "30 Days Later",
+      "title": "Bill Alert Fires",
+      "description": "AWS sends \u20b914.2 lakh billing alert to startup",
+      "severity": "critical"
+    },
+    {
+      "time": "Investigation Day 1",
+      "title": "CloudTrail Pulled",
+      "description": "API logs reveal root credential abuse from VPN IP",
+      "severity": "high"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "ketan_s",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "chat_git_commit",
+    "chat_mining_config",
+    "file_cloudtrail",
+    "file_gitleak",
+    "file_wallet_trace",
+    "meta_timing",
+    "meta_instance_count",
+    "ip_api_calls",
+    "file_vpn_trace"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Case Solved!",
+      "subtitle": "Ketan S exposed as the cloud mining fraudster.",
+      "label": "CASE CLOSED",
+      "xp": 10
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_3",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect but thin evidence.",
+      "label": "PARTIAL",
+      "xp": 3
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "The real culprit was Ketan S.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

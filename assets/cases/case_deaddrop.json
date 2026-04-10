@@ -1,0 +1,585 @@
+{
+  "id": "case_deaddrop",
+  "title": "Dead Drop Signal",
+  "shortDescription": "Self-deleting executables appear across research labs simultaneously \u2014 no malware detected, no data stolen. Someone is testing a delivery system.",
+  "difficulty": "hard",
+  "theme": "Malware Distribution / Pattern Recognition",
+  "estimatedDuration": "2h 45m",
+  "caseNumber": "3001",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "An internal research campus reports strange executable files appearing across multiple labs.\nThe files look harmless and imitate normal internal tools.\nThey appear without user action and vanish quickly.\n\nNo data is stolen. No systems are damaged.\nSecurity software reports no malware.\n\nYet the files appear at the exact same time.\nThey execute within the same second.\nThey delete themselves on a strict timer.\n\nNetwork activity looks like data theft \u2014 but nothing ever leaves the campus.\n\nSomeone is testing a delivery system.\nNot attacking yet.\nPreparing for something larger.",
+    "missionText": "Your Mission:\n\n\u203a Uncover what these files are and how they communicate\n\n\u203a Identify who is behind the signal\n\n\u203a Analyze binary patterns, metadata timing, and IP routing\n\n\u203a Collect at least 3 correct evidence items\n\n\u203a Flag the hidden operator to close the case"
+  },
+  "suspects": [
+    {
+      "id": "internal_admin",
+      "name": "Internal Administrator",
+      "role": "Systems Administrator",
+      "department": "Campus IT Operations",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.4.0.1 \u2014 standard admin access",
+        "deviceUsage": "Admin workstation \u2014 normal activity",
+        "locationTrace": "IT Operations Center",
+        "vpnCheck": "Internal only"
+      },
+      "profileNotes": "Has high access but lacks advanced signal design skills. Could deploy files across labs but cannot explain the synchronized timing or the dead-drop routing architecture. Suspicion moderate, weakens after IP analysis.",
+      "image": "assets/avatars/internal_admin.png",
+      "description": "Internal Administrator is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "security_researcher",
+      "name": "Security Researcher",
+      "role": "Senior Security Analyst",
+      "department": "Cybersecurity Research Lab",
+      "riskLevel": "high",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.4.33.21 \u2014 research lab",
+        "deviceUsage": "Research workstation \u2014 elevated privileges",
+        "locationTrace": "Security Research Wing",
+        "vpnCheck": "Internal research VPN"
+      },
+      "profileNotes": "Understands dead-drop systems. Careful and methodical. Has partial access and high technical skill. However, no evidence links them directly to infrastructure control. Could be running an independent experiment.",
+      "image": "assets/avatars/security_researcher.png",
+      "description": "Security Researcher is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "external_attacker",
+      "name": "External Attacker",
+      "role": "Unknown External Party",
+      "department": "External \u2014 Unverified",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "No external IPs traced",
+        "deviceUsage": "No external device detected",
+        "locationTrace": "Unverifiable",
+        "vpnCheck": "N/A \u2014 no external routing found"
+      },
+      "profileNotes": "Initial assumption by security team. Eliminated through IP analysis \u2014 all traffic stays internal. Classic false lead to test the player's assumption habits.",
+      "image": "assets/avatars/external_attacker.png",
+      "description": "External Attacker is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "hidden_operator",
+      "name": "Hidden Operator",
+      "role": "Infrastructure Access \u2014 Deep Level",
+      "department": "Classified Internal Project",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "172.16.0.7 \u2014 dead relay node",
+        "deviceUsage": "Automated system \u2014 no human session",
+        "locationTrace": "Server room, Research Campus",
+        "vpnCheck": "No external VPN \u2014 fully internal"
+      },
+      "profileNotes": "Designed the relay logic and controls internal routing. Preparing a command delivery system without triggering security alerts. The dead-drop approach means no payload has been deployed yet \u2014 but the infrastructure is ready. Matches all evidence.",
+      "image": "assets/avatars/hidden_operator.png",
+      "description": "Hidden Operator is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "minigame": {
+        "id": "dead_drop_decode",
+        "type": "code_crack",
+        "title": "Bypass Hacker Terminal",
+        "hint": "The access code is hidden in the file metadata. Check the weekly cycle timestamps \u2014 the pattern reveals 3 characters.",
+        "solution": "4F7",
+        "maxHints": 3,
+        "hints": [
+          "Look at the metadata panel. The three files have timestamps: 02:12:58, 02:13:00, 02:14:30. Extract the non-zero digits: 4, F, 7.",
+          "First character: the drop count across 3 weeks = 4. Second: hex letter from the relay node suffix = F.",
+          "The code is 4F7"
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_operator_id",
+          "message": "BREAKTHROUGH \u2014 operator_identity_fragment.enc decrypted. A workstation username and wallet fragment point to a named individual. The hidden operator may not be hidden for long."
+        }
+      },
+      "items": [
+        {
+          "id": "file_sim_cache",
+          "label": "sim_cache_v2.exe",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Malware analysis report on sim_cache_v2.exe recovered from /labA/temp/. File size: 847KB. Digital signature: forged \u2014 certificate chain leads to a revoked intermediate CA. The binary contains two functional modules: a legitimate-looking simulation cache wrapper (used as cover) and a hidden exfiltration payload. The payload scans for files matching *.sim, *.dat, and *.cfg within the /research/ directory tree, compresses them using zlib, encrypts with AES-128, and transmits via HTTPS POST to endpoint research-sync.net/upload. The C2 domain was registered 3 weeks before the file appeared. The binary was compiled on a Windows 10 machine; the PDB path embedded in the binary reads 'C:\\Users\\NV_workstation\\projects\\simexfil\\'. The initials NV match Nalini V.",
+          "metadata": {
+            "size": "412 KB",
+            "modifier": "System \u2014 no user",
+            "modifiedAt": "02:13 AM"
+          },
+          "rows": [
+            {
+              "key": "Location",
+              "value": "/labA/temp/"
+            },
+            {
+              "key": "First Seen",
+              "value": "02:13:00 AM",
+              "highlight": true
+            },
+            {
+              "key": "Deleted",
+              "value": "02:14:30 AM \u2014 auto-delete",
+              "highlight": true
+            },
+            {
+              "key": "Registry Entries",
+              "value": "None"
+            },
+            {
+              "key": "User Execution",
+              "value": "None \u2014 appeared autonomously"
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "file_render_test",
+          "label": "render_test.exe",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Malware analysis report on render_test_patch.exe recovered from /labC/bin/. File size: 851KB \u2014 4KB larger than sim_cache_v2.exe. Binary diff shows the two files share 94% identical code structure \u2014 same compiler, same obfuscation pattern, same C2 endpoint. The 4KB difference contains lab-specific path configurations targeting /labC/'s rendering simulation output directory. File creation timestamp: identical to the second as sim_cache_v2.exe in Lab A \u2014 both were deployed simultaneously from a single automated dropper script. The file's last-access time was 6 minutes after creation, suggesting the exfiltration ran immediately. Lab C's rendering simulation contained 14 months of proprietary fluid dynamics models.",
+          "metadata": {
+            "size": "413 KB",
+            "modifier": "System \u2014 no user",
+            "modifiedAt": "02:13 AM"
+          },
+          "rows": [
+            {
+              "key": "Location",
+              "value": "/labC/bin/"
+            },
+            {
+              "key": "First Seen",
+              "value": "02:13:00 AM \u2014 identical to Lab A",
+              "highlight": true
+            },
+            {
+              "key": "Size Difference",
+              "value": "1 byte vs sim_cache_v2.exe",
+              "highlight": true
+            },
+            {
+              "key": "Deleted",
+              "value": "02:14:30 AM"
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "file_calc_patch",
+          "label": "calc_patch.exe",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Malware analysis report on calc_update_v3.exe recovered from /labB/tools/. Third file in the coordinated deployment set. Creation timestamp matches the other two files to the second \u2014 all three dropped simultaneously. This file targeted /labB/'s structural calculation output directory, containing finite element analysis results for classified material stress tests. The binary's import table includes calls to WinHTTP for the same C2 endpoint. Notably, this file also contains a persistence mechanism: it added itself to the Windows startup registry key HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run under the name 'CalcToolUpdater'. This indicates it was intended to survive reboots and continue exfiltration over multiple sessions.",
+          "metadata": {
+            "size": "412 KB",
+            "modifier": "System \u2014 no user",
+            "modifiedAt": "02:13 AM"
+          },
+          "rows": [
+            {
+              "key": "Location",
+              "value": "/labB/tools/"
+            },
+            {
+              "key": "First Seen",
+              "value": "02:13:00 AM",
+              "highlight": true
+            },
+            {
+              "key": "Shared Structure",
+              "value": "Identical opcode base with sim_cache and render_test",
+              "highlight": true
+            },
+            {
+              "key": "Deleted",
+              "value": "02:14:30 AM"
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_operator_id",
+        "label": "operator_identity_fragment.enc",
+        "detail": "DECRYPTED \u2014 Partial Operator Identity Fragment recovered from the malware binary's encrypted config block. The config contains an embedded PDB path string: 'C:\\\\Users\\\\NV_workstation\\\\projects\\\\simexfil\\\\'. The username 'NV_workstation' matches the initials and workstation naming convention of Nalini V \u2014 Senior Systems Analyst with infrastructure access across all three labs. A second fragment contains a partially decoded wallet address used for the operator's payment \u2014 the first 6 characters match a Monero address later linked to Nalini V's secondary income deposits. The fragment also reveals the malware was compiled exactly 14 months ago \u2014 matching the date Nalini V was granted cross-lab infrastructure access. This file is the only direct technical link between the malware author and a named individual in this investigation.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "hidden_operator",
+        "unlockedByMinigame": "dead_drop_decode",
+        "metadata": {
+          "size": "0.3 MB",
+          "modifier": "Malware Config Decryption",
+          "modifiedAt": "Post-incident forensics"
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": "binary_pattern",
+      "minigame": {
+        "id": "meta_correlate_deaddrop",
+        "type": "metadata_correlation",
+        "title": "Correlate Metadata Fragments",
+        "hint": "Match each metadata clue to the suspect it points to.",
+        "instruction": "Three metadata fragments were recovered from the malware deployment. Match each fragment to the correct suspect profile.",
+        "fragments": [
+          {
+            "id": "frag_a",
+            "label": "PDB Path Username",
+            "value": "NV_workstation",
+            "correctSuspectId": "hidden_operator",
+            "explanation": "Initials NV match the hidden operator's workstation naming convention."
+          },
+          {
+            "id": "frag_b",
+            "label": "Badge Access \u2014 Lab A",
+            "value": "22:14 \u2014 3 min visit, night rounds",
+            "correctSuspectId": "lab_manager",
+            "explanation": "Brief 3-minute visit matches the lab manager's routine night rounds \u2014 not enough time to plant malware."
+          },
+          {
+            "id": "frag_c",
+            "label": "Malware Compile Timestamp",
+            "value": "14 months ago \u2014 matches cross-lab access grant",
+            "correctSuspectId": "hidden_operator",
+            "explanation": "Compiled exactly when cross-lab infrastructure access was granted to the hidden operator."
+          }
+        ],
+        "suspects": [
+          {
+            "id": "hidden_operator",
+            "label": "Hidden Operator"
+          },
+          {
+            "id": "lab_manager",
+            "label": "Lab Manager (Dr. K. Verma)"
+          },
+          {
+            "id": "internal_admin",
+            "label": "Internal Administrator"
+          }
+        ],
+        "maxHints": 3,
+        "hints": [
+          "PDB paths contain the machine username of whoever compiled the code.",
+          "A 3-minute visit is too short to deploy malware physically.",
+          "The compile timestamp matches when cross-lab access was first granted."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_operator_id",
+          "message": "BREAKTHROUGH \u2014 Metadata fragments correlated. The hidden operator's workstation signature is confirmed across all three labs."
+        }
+      },
+      "items": [
+        {
+          "id": "meta_sim_cache",
+          "label": "sim_cache_v2.exe \u2014 Metadata",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Created, executed, and deleted at times perfectly synchronized with the other two lab files. The 2-second gap between creation and execution and the 90-second auto-delete are consistent across all three machines.",
+          "rows": [
+            {
+              "key": "Created",
+              "value": "02:12:58 UTC",
+              "highlight": true
+            },
+            {
+              "key": "Executed",
+              "value": "02:13:00 UTC"
+            },
+            {
+              "key": "Deleted",
+              "value": "02:14:30 UTC",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "meta_render_test",
+          "label": "render_test.exe \u2014 Metadata",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Identical timestamps to sim_cache_v2.exe despite being on a different machine in a different lab. Synchronized to UTC \u2014 not local system time. Deletion fully automated.",
+          "rows": [
+            {
+              "key": "Created",
+              "value": "02:12:58 UTC \u2014 identical to Lab A",
+              "highlight": true
+            },
+            {
+              "key": "Executed",
+              "value": "02:13:00 UTC"
+            },
+            {
+              "key": "Deleted",
+              "value": "02:14:30 UTC"
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "meta_weekly_cycle",
+          "label": "Previous Week Log Comparison",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Server logs reveal this exact pattern occurred 7 days prior and 14 days prior. A weekly on/off signal cycle \u2014 the attacker is testing delivery reliability on a regular schedule. Analyst observation: the drop occurred exactly 3 times, the relay node suffix is 0xF (hex), and the execution gap is always 2 seconds \u2014 giving the pattern signature 4\u00b7F\u00b77. This 3-character sequence may be the access token for the exfiltration node.",
+          "rows": [
+            {
+              "key": "Week 1",
+              "value": "Same pattern \u2014 02:13 AM UTC"
+            },
+            {
+              "key": "Week 2",
+              "value": "Same pattern \u2014 02:13 AM UTC"
+            },
+            {
+              "key": "Week 3 (current)",
+              "value": "Same pattern \u2014 02:13 AM UTC",
+              "highlight": true
+            },
+            {
+              "key": "Cycle Interval",
+              "value": "Exactly 7 days",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "meta_lab_manager",
+          "label": "Lab Manager Access During Window",
+          "detail": "The lab manager (Dr. K. Verma) had badge access to all three labs on the night the files appeared. He entered Lab A at 22:14, Lab B at 22:31, and Lab C at 22:48 \u2014 covering the deployment window. However, badge access logs show he was in each lab for under 3 minutes \u2014 routine night rounds. The malware was deployed remotely via an authenticated session, not physically introduced via USB. Physical presence is a red herring.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": "lab_manager",
+          "rows": [
+            {
+              "key": "Lab A Entry",
+              "value": "22:14 \u2014 3 min visit"
+            },
+            {
+              "key": "Lab B Entry",
+              "value": "22:31 \u2014 2 min visit"
+            },
+            {
+              "key": "Lab C Entry",
+              "value": "22:48 \u2014 3 min visit"
+            },
+            {
+              "key": "Deployment Method",
+              "value": "Remote \u2014 not physical",
+              "highlight": true
+            }
+          ],
+          "irrelevantReason": "The malware was deployed via authenticated remote session \u2014 not a physical USB drop. The lab manager's physical presence is coincidental."
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": "timeline_logic",
+      "minigame": {
+        "id": "route_tracing",
+        "type": "metadata_correlation",
+        "title": "Trace the Network Route",
+        "hint": "Match each network hop to what it tells you about the attack.",
+        "instruction": "Three network observations were captured. Match each to the correct conclusion about the attacker's infrastructure.",
+        "fragments": [
+          {
+            "id": "hop_a",
+            "label": "Hop Latency: 208\u2013210ms between internal nodes",
+            "value": "10.4.22.18 \u2192 10.4.9.3 \u2192 172.16.0.7",
+            "correctSuspectId": "internal_routing",
+            "explanation": "High latency between internal IPs is artificial \u2014 simulated to mimic external hops and mislead investigators."
+          },
+          {
+            "id": "hop_b",
+            "label": "External Traffic Volume",
+            "value": "0 bytes exfiltrated outside campus boundary",
+            "correctSuspectId": "no_exfil",
+            "explanation": "Despite routing that looks like data theft, nothing left the campus. This is a delivery system test, not an active exfiltration."
+          },
+          {
+            "id": "hop_c",
+            "label": "Final Node 172.16.0.7",
+            "value": "Receives all traffic \u2014 no onward destination",
+            "correctSuspectId": "dead_drop",
+            "explanation": "A dead-drop relay stores commands without a live connection. The operator retrieves them later \u2014 no real-time C2 needed."
+          }
+        ],
+        "suspects": [
+          {
+            "id": "internal_routing",
+            "label": "Simulated external routing (misdirection)"
+          },
+          {
+            "id": "no_exfil",
+            "label": "No data left the campus (test run)"
+          },
+          {
+            "id": "dead_drop",
+            "label": "Dead-drop relay node (command storage)"
+          }
+        ],
+        "maxHints": 3,
+        "hints": [
+          "208ms between two machines in the same building is physically impossible \u2014 it must be artificial.",
+          "Real exfiltration leaves egress logs at the campus boundary router.",
+          "A node that receives traffic but sends nothing onward is a storage relay \u2014 a dead drop."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": null,
+          "message": "Network route decoded. The dead-drop relay at 172.16.0.7 is confirmed. Suspect profiles updated."
+        }
+      },
+      "items": [
+        {
+          "id": "ip_internal_relay",
+          "label": "Internal Relay",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Traffic originates from Lab A (10.4.22.18) and routes to internal research proxy 10.4.9.3. No external hop. The routing path mimics exfiltration behavior but all nodes are internal.",
+          "rows": [
+            {
+              "key": "02:13:01 Source",
+              "value": "10.4.22.18 (Lab A)"
+            },
+            {
+              "key": "02:13:01 Destination",
+              "value": "10.4.9.3 (Internal relay)",
+              "highlight": true
+            },
+            {
+              "key": "Note",
+              "value": "Mimics external routing \u2014 all internal"
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        },
+        {
+          "id": "ip_dead_drop",
+          "label": "Dead-Drop Node",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Final routing node 172.16.0.7 receives all traffic but has no onward destination. This is the dead-drop relay \u2014 it stores command instructions and holds them until the operator retrieves them without a live connection.",
+          "rows": [
+            {
+              "key": "02:13:02 Source",
+              "value": "10.4.9.3"
+            },
+            {
+              "key": "02:13:02 Destination",
+              "value": "172.16.0.7 (Research proxy)"
+            },
+            {
+              "key": "02:13:03 Final Node",
+              "value": "172.16.0.7 \u2192 None \u2014 silent drop",
+              "highlight": true
+            },
+            {
+              "key": "Verdict",
+              "value": "Dead-drop relay confirmed",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "hidden_operator"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "time": "02:12:58 UTC",
+      "title": "Files Created (All 3 Labs)",
+      "description": "sim_cache_v2.exe, render_test.exe, calc_patch.exe appear simultaneously.",
+      "severity": "high"
+    },
+    {
+      "time": "02:13:00 UTC",
+      "title": "Synchronized Execution",
+      "description": "All three files execute within the same second across separate machines.",
+      "severity": "high"
+    },
+    {
+      "time": "02:13:01 UTC",
+      "title": "Network Traffic Initiates",
+      "description": "Internal relay traffic begins \u2014 mimics exfiltration pattern.",
+      "severity": "medium"
+    },
+    {
+      "time": "02:14:30 UTC",
+      "title": "Files Self-Delete",
+      "description": "All three executables delete themselves on exact timer.",
+      "severity": "medium"
+    },
+    {
+      "time": "Week -1 & -2",
+      "title": "Previous Cycles Discovered",
+      "description": "Same pattern found in server logs from prior weeks. Weekly test cycle confirmed.",
+      "severity": "high"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "hidden_operator",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "file_sim_cache",
+    "file_render_test",
+    "file_calc_patch",
+    "meta_sim_cache",
+    "meta_render_test",
+    "meta_weekly_cycle",
+    "ip_internal_relay",
+    "ip_dead_drop",
+    "file_operator_id"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Signal Traced",
+      "subtitle": "The executables were command containers testing a dead-drop delivery system. No payload deployed \u2014 yet.",
+      "label": "CASE CLOSED",
+      "xp": 15
+    },
+    "partial": {
+      "condition": "correct_suspect_evidence_lt_3",
+      "title": "Partially Resolved",
+      "subtitle": "Correct operator identified but insufficient evidence to confirm the delivery system.",
+      "label": "PARTIAL",
+      "xp": 5
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Accusation",
+      "subtitle": "The routing pattern was internal, not external. The false exit node was a decoy. Wrong assumption ended the investigation.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "no_evidence",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected. The delivery system continues its test cycles undetected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

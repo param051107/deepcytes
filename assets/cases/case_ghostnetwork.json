@@ -1,0 +1,392 @@
+{
+  "id": "case_ghostnetwork",
+  "title": "Ghost Network",
+  "shortDescription": "Long-Term APT Inside a Defence Contractor",
+  "difficulty": "advanced",
+  "theme": "Advanced Persistent Threat (APT)",
+  "estimatedDuration": "80\u2013100 min",
+  "caseNumber": "4004",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "A defence contractor discovered that classified project files had been quietly exfiltrated for 14 months.\n\nThe attacker lived inside the network \u2014 moving laterally, avoiding detection, mimicking normal traffic patterns.\n\nThis was not a smash-and-grab. This was a ghost: patient, methodical, invisible.\n\nThey made one mistake. In month 14, they accessed a canary file \u2014 a honeypot document placed specifically to detect insider threats.",
+    "missionText": "Your Mission:\n\n\u203a Identify the APT operator inside the organisation\n\n\u203a Map 14 months of lateral movement\n\n\u203a Understand what data was taken and why\n\n\u203a Collect at least 4 correct evidences\n\n\u203a Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "nalini_v",
+      "name": "Nalini V",
+      "role": "Senior Systems Analyst",
+      "department": "Defence Contractor \u2014 Infrastructure",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "10.10.5.44 \u2014 canary file access traced",
+        "deviceUsage": "NALINI-WS \u2014 standard workstation",
+        "locationTrace": "Secure Facility \u2014 Zone B",
+        "vpnCheck": "Internal network \u2014 no anomaly on surface"
+      },
+      "profileNotes": "Recruited by a foreign intelligence handler 16 months ago via a compromised academic contact. Used legitimate access to build a mental map of the network over 2 months before any exfiltration began. Exfiltrated via steganographic files embedded in routine maintenance reports. Triggered the canary file while searching for a specific missile guidance specification.",
+      "image": "assets/avatars/nalini_v.png",
+      "description": "Nalini V is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "new_hire",
+      "name": "Kabir J",
+      "role": "Junior Network Engineer",
+      "department": "Defence Contractor \u2014 Network Ops",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.10.5.88 \u2014 standard activity",
+        "deviceUsage": "KABIR-WS \u2014 monitored",
+        "locationTrace": "Secure Facility \u2014 Zone A",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Joined 10 months ago. Has broad network access due to role. However network activity is entirely within expected patterns. No after-hours anomalies. Used as a red herring \u2014 his broad access makes him suspicious at first glance.",
+      "image": "assets/avatars/new_hire.png",
+      "description": "Kabir J is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "external_auditor",
+      "name": "Meghna T",
+      "role": "External IT Auditor",
+      "department": "Third-Party Audit Firm \u2014 Periodic Access",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "Visitor IP \u2014 203.45.88.12",
+        "deviceUsage": "Personal laptop \u2014 auditor",
+        "locationTrace": "Visitor access \u2014 lobby terminal",
+        "vpnCheck": "Guest VPN only"
+      },
+      "profileNotes": "Conducts biannual audits. Only has access during audit periods \u2014 the exfiltration spanned 14 months with activity between audit windows, ruling her out.",
+      "image": "assets/avatars/external_auditor.png",
+      "description": "Meghna T is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "hr_manager",
+      "name": "Sunil D",
+      "role": "HR Manager",
+      "department": "Defence Contractor \u2014 Human Resources",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.10.2.5 \u2014 HR network",
+        "deviceUsage": "HR-WS-02 \u2014 HR applications only",
+        "locationTrace": "HR Department",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "No access to technical systems. Unaware of the network topology. Handles personnel records \u2014 not a viable APT operator.",
+      "image": "assets/avatars/hr_manager.png",
+      "description": "Sunil D is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "chat_handler",
+          "label": "Package 7 received. Quality satisfactory. Continue to priority target: guidance_spec_v3.",
+          "sender": "Unknown Handler (encrypted channel)",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Recovered from an encrypted dead drop channel found on Nalini V's personal device. References 7 exfiltration packages received \u2014 confirming an ongoing, directed operation. The 'guidance_spec_v3' request led directly to the canary file trigger.",
+          "pointsToSuspect": "nalini_v"
+        },
+        {
+          "id": "chat_recruitment",
+          "label": "The position is research-oriented. We can discuss compensation at your convenience. 16 months prior.",
+          "sender": "Unknown Academic Contact",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Email recovered from Nalini V's personal account \u2014 initial contact from the intelligence handler posing as an academic recruiter. Timeline aligns with the start of her network reconnaissance phase.",
+          "pointsToSuspect": "nalini_v"
+        },
+        {
+          "id": "chat_canary_alert",
+          "label": "ALERT: Canary file 'guidance_decoy_v3.pdf' accessed \u2014 user NALINI-WS at 11:32 PM.",
+          "sender": "Honeypot System (Auto-Alert)",
+          "isKeyEvidence": true,
+          "isSuspect": false,
+          "detail": "The automated canary system flagged access to the honeypot document. This is the event that opened the investigation. The file had no legitimate reason to be accessed \u2014 it existed only to identify insider threats.",
+          "pointsToSuspect": "nalini_v"
+        },
+        {
+          "id": "chat_recruitment",
+          "label": "The new network engineer joined 15 months ago and requested access to 3 systems outside his role in his first week. Flagged at the time but approved.",
+          "sender": "IT Admin (retrospective access audit)",
+          "isKeyEvidence": false,
+          "isSuspect": true,
+          "detail": "The new network engineer's unusual early access requests were flagged during the retrospective audit. He joined 1 month before Nalini V \u2014 the timing overlaps with the APT campaign start. However, his access requests were all to systems within the network engineering scope. His accounts show no access outside authorised systems, and no steganographic data was found in his documents.",
+          "pointsToSuspect": "new_engineer",
+          "irrelevantReason": "The new engineer's access requests were within scope. Steganographic analysis found no hidden data in his documents. All lateral movement traces back to NALINI-WS."
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_stego_reports",
+          "label": "steganography_analysis_report.pdf",
+          "detail": "Digital forensics analysis of 14 maintenance reports authored by Nalini V over 14 months. Each report is a standard PDF \u2014 infrastructure inspection summaries, equipment health logs, and quarterly assessments. Steganographic analysis using LSB (least significant bit) extraction on embedded images revealed hidden data in 11 of the 14 reports. The hidden payloads range from 4KB to 22KB and are AES-encrypted. After key recovery (derived from a passphrase found in Nalini V's personal notes), the decrypted content includes: network topology diagrams, access credential lists for 6 internal systems, personnel security clearance levels, and fragments of project codenames. The reports were submitted through the normal document management system \u2014 giving them the appearance of routine paperwork while functioning as a covert data channel.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "metadata": {
+            "size": "4.8 MB",
+            "modifier": "Digital Forensics Lab",
+            "modifiedAt": "Post-incident"
+          }
+        },
+        {
+          "id": "file_lateral_movement",
+          "label": "14month_lateral_movement_map.pdf",
+          "detail": "SIEM retrospective analysis covering 14 months of authentication logs across 312 internal systems. Nalini V's primary account (NALINI-WS) accessed 44 systems outside her documented role scope. Her legitimate access covers 6 systems in the infrastructure monitoring cluster. The 44 anomalous systems include: the HR personnel database (accessed 3 times), the project classification repository (accessed 11 times), the secure communications archive (accessed 7 times), and the network configuration vault (accessed 14 times). Each access lasted between 2 and 8 minutes \u2014 long enough to exfiltrate targeted files but short enough to avoid triggering session anomaly alerts tuned to 15-minute thresholds. Access events were distributed across different days and times to avoid pattern detection. Total data accessed across these sessions: approximately 2.1GB.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "metadata": {
+            "size": "7.2 MB",
+            "modifier": "Threat Hunting Team",
+            "modifiedAt": "Post-incident"
+          }
+        },
+        {
+          "id": "file_financial_trace",
+          "label": "foreign_payment_trace.pdf",
+          "detail": "Financial forensics report on secondary account activity linked to Nalini V. Monthly deposits of \u20b92.2 Lakh were received every 4 weeks for 14 consecutive months \u2014 totalling \u20b930.8 Lakh. The deposits originated from a layered chain: domestic transfer from a shell company 'DataSync Advisory LLP' \u2192 which received wire from a Singapore intermediary \u2192 which received SWIFT transfer from an account in Eastern Europe. DataSync Advisory LLP was registered 16 months ago \u2014 one month before the first deposit. Its registered address is a virtual office service in Chennai. Its only director is listed as a person who, per passport records, died in 2019 \u2014 a common identity fraud indicator. The payment cadence (every 28 days, always a weekend) is consistent with a handler-controlled disbursement schedule.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "metadata": {
+            "size": "1.1 MB",
+            "modifier": "Financial Intelligence Unit",
+            "modifiedAt": "Post-incident"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_handler_identity",
+        "label": "handler_comms_analysis.txt",
+        "detail": "Linguistic and operational security analysis of 23 intercepted handler communications recovered from the dead-drop server. The communications use a codename-based system \u2014 Nalini V is referred to as 'SPARROW'. Linguistic analysis of the handler's messages identifies consistent stylistic markers: use of Oxford comma, specific abbreviation patterns, and a recurring phrase structure in tasking instructions. Cross-referencing with intelligence databases identified the communication style as consistent with a known handler designation from a foreign signals intelligence directorate. The operational security practices used \u2014 including the 28-day payment cycle and steganographic document channel \u2014 match the documented tradecraft of this directorate. Nalini V was likely recruited during an overseas conference she attended 16 months ago \u2014 1 month before the first covert report was filed.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "nalini_v",
+        "unlockedByMinigame": "handler_decode",
+        "metadata": {
+          "size": "0.8 MB",
+          "modifier": "Signals Intelligence",
+          "modifiedAt": "Post-incident"
+        }
+      },
+      "minigame": {
+        "id": "handler_decode",
+        "type": "phishing_analysis",
+        "title": "Analyse Handler Communication",
+        "emailFrom": "datasync-ops@metricsync-advisory.com",
+        "emailSubject": "Monthly Deliverable Confirmation \u2014 SPARROW",
+        "emailBody": "SPARROW,\n\nMonthly package received and verified. Disbursement of \u20b92.2L initiated.\n\nNext cycle: standard 28-day window. Priority targets: network topology update and Q4 personnel clearance list.\n\nMaintain protocol. No deviations.\n\n\u2014 Handler",
+        "redFlags": [
+          "Codename 'SPARROW' matches the handler communication intercept",
+          "\u20b92.2L matches the exact monthly deposit amount",
+          "28-day cycle matches financial payment cadence",
+          "Sender domain is a shell company (metricsync-advisory.com)"
+        ],
+        "correctAction": "report",
+        "hint": "The codename, amount, and cadence match the financial forensics exactly.",
+        "maxHints": 3,
+        "hints": [
+          "SPARROW is Nalini V's handler codename from the intercept.",
+          "\u20b92.2L every 28 days matches her secondary account deposits exactly.",
+          "This is handler-agent communication \u2014 report it immediately."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_handler_identity",
+          "message": "BREAKTHROUGH \u2014 handler_comms_analysis.txt confirmed. The handler's communication patterns match a known foreign intelligence directorate. Nalini V was a recruited agent for 14 months."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_access_pattern",
+          "label": "14-Month Behavioural Baseline Deviation",
+          "detail": "Nalini V's access patterns show a consistent 8% weekly drift from her established baseline \u2014 always toward higher-classification systems. Below the alert threshold individually, but cumulatively forming a directed reconnaissance path.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "rows": [
+            {
+              "key": "Baseline Deviation",
+              "value": "8% weekly \u2014 below threshold",
+              "highlight": true
+            },
+            {
+              "key": "Cumulative Drift",
+              "value": "Toward missile guidance systems",
+              "highlight": true
+            },
+            {
+              "key": "Duration",
+              "value": "14 months",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "id": "meta_stego_timing",
+          "label": "Report Publication Timing",
+          "detail": "Each steganographic maintenance report was published within 48 hours of receiving a handler instruction. The correlation is 100% \u2014 every handler message was followed by a report within 2 days.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "rows": [
+            {
+              "key": "Handler Messages",
+              "value": "14 over 14 months"
+            },
+            {
+              "key": "Reports With Payload",
+              "value": "14 \u2014 one per message",
+              "highlight": true
+            },
+            {
+              "key": "Timing Correlation",
+              "value": "100% \u2014 within 48 hours",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_canary_access",
+          "label": "Canary File Access IP",
+          "detail": "IP 10.10.5.44 accessed the canary file at 11:32 PM. This IP is permanently assigned to NALINI-WS. No shared workstation \u2014 this machine is exclusively used by Nalini V.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "nalini_v",
+          "rows": [
+            {
+              "key": "IP Address",
+              "value": "10.10.5.44",
+              "highlight": true
+            },
+            {
+              "key": "Workstation",
+              "value": "NALINI-WS \u2014 exclusive use",
+              "highlight": true
+            },
+            {
+              "key": "Access Time",
+              "value": "11:32 PM \u2014 after hours",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+  "timeline": [
+    {
+      "time": "16 Months Prior",
+      "title": "Recruitment Contact",
+      "description": "Handler poses as academic recruiter \u2014 approaches Nalini V",
+      "severity": "high"
+    },
+    {
+      "time": "14 Months Prior",
+      "title": "Reconnaissance Begins",
+      "description": "Nalini V starts mapping network \u2014 no exfiltration yet",
+      "severity": "high"
+    },
+    {
+      "time": "Months 2\u201314",
+      "title": "Steganographic Exfiltration",
+      "description": "14 maintenance reports \u2014 2.3GB hidden inside image metadata",
+      "severity": "critical"
+    },
+    {
+      "time": "Month 14 \u2014 Night",
+      "title": "Canary File Triggered",
+      "description": "Nalini V accesses honeypot document searching for guidance spec",
+      "severity": "critical"
+    },
+    {
+      "time": "11:32 PM",
+      "title": "Alert Fires",
+      "description": "Automated canary system notifies security team",
+      "severity": "critical"
+    },
+    {
+      "time": "Next Morning",
+      "title": "Investigation Opened",
+      "description": "Security team begins 14-month retrospective analysis",
+      "severity": "high"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "nalini_v",
+    "minCorrectEvidence": 4
+  },
+  "correctEvidenceIds": [
+    "chat_handler",
+    "chat_recruitment",
+    "file_stego_reports",
+    "file_lateral_movement",
+    "file_financial_trace",
+    "meta_access_pattern",
+    "meta_stego_timing",
+    "ip_canary_access",
+    "file_handler_identity"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_4",
+      "title": "Case Solved!",
+      "subtitle": "Nalini V exposed as a long-term APT operator.",
+      "label": "CASE CLOSED",
+      "xp": 20
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_4",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect but the chain is incomplete.",
+      "label": "PARTIAL",
+      "xp": 6
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "The real culprit was Nalini V.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

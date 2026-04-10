@@ -1,0 +1,530 @@
+{
+  "id": "case_echowithoutavoice",
+  "title": "Echo Without a Voice",
+  "shortDescription": "An investigative journalist receives precise anonymous threats referencing unpublished drafts. The sender accounts vanish within minutes. As her routines change, the messages adapt.",
+  "difficulty": "hard",
+  "theme": "Anonymous Harassment / Behavioral Fingerprinting",
+  "estimatedDuration": "2h 30m",
+  "caseNumber": "3003",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "An investigative journalist reports receiving anonymous threats after publishing a sensitive expos\u00e9.\nThe messages arrive late at night, calm and precise.\nThere is no profanity, no panic, no rage.\nEach message references details not yet published \u2014 draft notes, unreleased edits.\n\nThe sender accounts disappear minutes after each message.\nNo trace remains. No usernames repeat. No clear attacker appears.\n\nThe journalist begins altering her routines.\nThe messages adapt immediately.\nWarnings become predictions.\n\nYou are assigned to determine whether this is random harassment, a personal stalker, or a calculated psychological operation \u2014 before the threats escalate into action.",
+    "missionText": "Your Mission:\n\n\u203a Identify the single author behind the anonymous messages\n\n\u203a Analyze linguistic patterns, account metadata, and IP routing\n\n\u203a Collect at least 3 correct evidence items\n\n\u203a Flag the correct suspect to close the case and protect the journalist"
+  },
+  "suspects": [
+    {
+      "id": "vikram_sen",
+      "name": "Vikram Sen",
+      "role": "Online Troll",
+      "department": "No Organizational Access",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "Residential IP \u2014 no VPN rotation",
+        "deviceUsage": "Single device \u2014 inconsistent activity",
+        "locationTrace": "City outskirts \u2014 confirmed address",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Has a harassment history and uses burner accounts. However, his language is sloppy and emotionally volatile \u2014 the opposite of the controlled, professional tone in the threats. No timing discipline. Suspicion drops after Mini-Game #1 (linguistic analysis) confirms the author is trained and deliberate.",
+      "image": "assets/avatars/vikram_sen.png",
+      "description": "Vikram Sen is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "maya_kulkarni",
+      "name": "Maya Kulkarni",
+      "role": "Former Colleague",
+      "department": "Previously \u2014 Editorial Research Team",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "VPN rotation \u2014 3 different countries per session",
+        "deviceUsage": "Same device fingerprint across all sessions",
+        "locationTrace": "Obfuscated \u2014 VPN exit nodes vary",
+        "vpnCheck": "Systematic VPN rotation \u2014 disciplined"
+      },
+      "profileNotes": "Former colleague with access to draft notes and unpublished edits during her time on the team. Professional tone, restrained language, matching sentence structures found in archived emails. Suspicion rises consistently across all three evidence phases. The key tell: her archived professional emails share exact cadence patterns with the threat messages.",
+      "image": "assets/avatars/maya_kulkarni.png",
+      "description": "Maya Kulkarni is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "null_voice",
+      "name": "NULL_VOICE",
+      "role": "Anonymous Proxy User",
+      "department": "Unknown",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "Heavy VPN rotation \u2014 multiple exit nodes",
+        "deviceUsage": "Obfuscated fingerprint",
+        "locationTrace": "Unverifiable",
+        "vpnCheck": "Tor + VPN layered \u2014 over-engineered"
+      },
+      "profileNotes": "Initially appears to be the strongest technical suspect due to heavy VPN usage and obfuscated fingerprint. However, the anonymity infrastructure is over-engineered relative to the emotional intelligence in the messages. A person with this level of technical discipline would not reference personal details they have legitimate access to. Emotional mismatch. Suspicion weakens after IP analysis.",
+      "image": "assets/avatars/null_voice.png",
+      "description": "NULL_VOICE is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "minigame": {
+        "id": "linguistic_patterning",
+        "type": "pattern_match",
+        "title": "Linguistic Pattern Analysis",
+        "description": "Compare sentence structure, cadence repetition, and emotional control across the three threat messages.",
+        "hint": "Random harassers vary their language. A trained author uses consistent rhythm, sentence length, and emotional register.",
+        "solution": "single_deliberate_author",
+        "maxHints": 3,
+        "hints": [
+          "Count the words per sentence across all three messages. Is the variation natural?",
+          "Look at the emotional tone \u2014 calm, professional, controlled throughout. No escalation.",
+          "Compare the sentence endings \u2014 do they share a grammatical pattern not common in casual writing?"
+        ],
+        "onSuccess": {
+          "unlocksPanel": "meta",
+          "message": "Account Metadata now accessible. Single deliberate author confirmed. Random troll theory eliminated."
+        }
+      },
+      "items": [
+        {
+          "id": "chat_threat_1",
+          "label": "Message 1 \u2014 22:41: 'You still think hiding names protects you?'",
+          "sender": "anon_7741",
+          "isKeyEvidence": true,
+          "isSuspectMessage": true,
+          "detail": "Sent at 22:41. No profanity. No rage. The sentence is a precise rhetorical question \u2014 not a taunt. References the journalist's source protection practice, which is known to colleagues but not public. Professional register suggests insider knowledge.",
+          "pointsToSuspect": "maya_kulkarni"
+        },
+        {
+          "id": "chat_threat_2",
+          "label": "Message 2 \u2014 22:44: 'You missed something in your last article.'",
+          "sender": "anon_8823",
+          "isKeyEvidence": true,
+          "isSuspectMessage": true,
+          "detail": "References an omission in an article that was only visible in the draft version \u2014 not the published piece. The sender had access to unpublished editing notes. A different account, sent 3 minutes later, but same sentence cadence and professional tone.",
+          "pointsToSuspect": "maya_kulkarni"
+        },
+        {
+          "id": "chat_threat_3",
+          "label": "Message 3 \u2014 22:47: 'You should stop before someone gets hurt.'",
+          "sender": "anon_9031",
+          "isKeyEvidence": true,
+          "isSuspectMessage": true,
+          "detail": "Third account, third message. The escalation pattern is controlled \u2014 each message increases pressure while maintaining the same calm register. No slang. Language mirrors professional email tone. Sentence structure identical to message 1.",
+          "pointsToSuspect": "maya_kulkarni"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_account_creation",
+          "label": "account_creation_logs.txt",
+          "detail": "Platform account creation logs for the three troll accounts used in the harassment campaign. Account 1 (@truthexposed_mk): created at 22:39:02, profile photo uploaded at 22:39:14, first message sent at 22:41:00. Account 2 (@realdirt_now): created at 22:39:08, first message at 22:43:00. Account 3 (@factcheck_official): created at 22:39:11, first message at 22:46:00. All three accounts were created within a 9-second window using the same device fingerprint. Each account used a temporary email address from a disposable mail service \u2014 all three email addresses were generated from the same disposable domain in sequential order. The account names were pre-planned: all three were registered before the first message was sent.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "maya_kulkarni",
+          "metadata": {
+            "size": "0.2 MB",
+            "modifier": "Platform Trust & Safety",
+            "modifiedAt": "Incident night"
+          }
+        },
+        {
+          "id": "file_draft_content",
+          "label": "recovered_drafts.pdf",
+          "detail": "Content recovered from the platform's draft message cache \u2014 messages that were typed but not sent, recovered via platform server logs. Three unsent drafts were found associated with the troll accounts, containing personal details about the victim that were not publicly available: her home neighbourhood, the name of her thesis supervisor, and the specific chapter her article drew from. This level of detail indicates the harasser had prior knowledge of the victim \u2014 consistent with a personal or professional acquaintance rather than a random internet user. The drafts were discarded, suggesting the harasser exercised caution about how much insider knowledge to reveal. The tone and vocabulary of the drafts match the written style of Maya Kulkarni's public blog posts.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "maya_kulkarni",
+          "metadata": {
+            "size": "0.4 MB",
+            "modifier": "Platform Server Cache",
+            "modifiedAt": "Incident night"
+          }
+        },
+        {
+          "id": "file_prior_dispute",
+          "label": "prior_dispute_record.pdf",
+          "detail": "Academic dispute record from the university's ethics committee, filed 8 months before the harassment incident. Maya Kulkarni filed a formal complaint alleging that the victim had used data from a shared research project without co-authorship credit in a published article. The committee investigated and found the claim unsubstantiated \u2014 the victim had used only publicly available methodology. Maya's complaint was dismissed. Following the dismissal, Maya sent two emails to the department head characterising the decision as 'biased' and the victim as 'a person of questionable academic integrity'. These emails are on record. The harassment campaign began 3 days after the victim published a second article in the same research area \u2014 a direct trigger.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "maya_kulkarni",
+          "metadata": {
+            "size": "0.6 MB",
+            "modifier": "University Ethics Committee",
+            "modifiedAt": "8 months prior"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_style_analysis",
+        "label": "linguistic_style_analysis.pdf",
+        "detail": "Forensic linguistic analysis comparing the troll messages against writing samples from 6 potential suspects including Maya Kulkarni. Analysis parameters: sentence length distribution, passive voice frequency, punctuation style, use of rhetorical questions, and characteristic vocabulary. Findings: the troll messages show a statistically significant match (p < 0.003) with Maya Kulkarni's writing samples on 4 of 5 parameters. The most distinctive marker: Maya habitually uses the phrase 'one must ask' as a rhetorical device \u2014 appearing in her academic papers 11 times and in the troll messages twice. No other suspect matched on more than 1 parameter. Report authored by a forensic linguist from the National Forensic Sciences University.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "maya_kulkarni",
+        "unlockedByMinigame": "alias_decode",
+        "metadata": {
+          "size": "1.1 MB",
+          "modifier": "NFSU Forensic Linguistics",
+          "modifiedAt": "Post-incident"
+        }
+      },
+      "minigame": {
+        "id": "alias_decode",
+        "type": "code_crack",
+        "title": "Crack Troll Account Lock",
+        "hint": "Bypass the encrypted alias record to reveal the account creator.",
+        "solution": "3B8",
+        "maxHints": 3,
+        "hints": [
+          "The first character is a low single digit.",
+          "The second is a hex letter.",
+          "The code is 3B8"
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_style_analysis",
+          "message": "BREAKTHROUGH \u2014 linguistic_style_analysis.pdf confirmed. Forensic linguistics match Maya Kulkarni's writing on 4 of 5 parameters. The troll accounts are hers beyond reasonable doubt."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Account Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": "linguistic_patterning",
+      "minigame": {
+        "id": "meta_correlate_echo",
+        "type": "metadata_correlation",
+        "title": "Correlate Account Metadata",
+        "hint": "Match each account metadata clue to the suspect it identifies.",
+        "instruction": "Three metadata clues were extracted from the troll account creation logs. Match each to the correct suspect.",
+        "fragments": [
+          {
+            "id": "frag_a",
+            "label": "Canvas Fingerprint Hash",
+            "value": "7f3a9c21 \u2014 identical across all 3 accounts",
+            "correctSuspectId": "maya_kulkarni",
+            "explanation": "Identical canvas hash across 3 accounts proves a single device created all of them \u2014 Maya Kulkarni's."
+          },
+          {
+            "id": "frag_b",
+            "label": "Home IP Activity Window",
+            "value": "22:30\u201323:15 on Instagram, not targeted platform",
+            "correctSuspectId": "vikram_sen",
+            "explanation": "Vikram Sen was on Instagram during the attack window \u2014 on a different platform entirely."
+          },
+          {
+            "id": "frag_c",
+            "label": "Account Creation Window",
+            "value": "All 3 accounts created within 9 seconds",
+            "correctSuspectId": "maya_kulkarni",
+            "explanation": "9-second creation window confirms automated scripted creation \u2014 not a random troll."
+          }
+        ],
+        "suspects": [
+          {
+            "id": "maya_kulkarni",
+            "label": "Maya Kulkarni"
+          },
+          {
+            "id": "vikram_sen",
+            "label": "Vikram Sen"
+          },
+          {
+            "id": "null_voice",
+            "label": "NULL_VOICE (Anonymous)"
+          }
+        ],
+        "maxHints": 3,
+        "hints": [
+          "Identical canvas fingerprints across separate accounts are statistically impossible for different users.",
+          "Check which platform Vikram's IP was active on during the attack window.",
+          "A 9-second account creation window indicates scripted automation, not manual creation."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_style_analysis",
+          "message": "BREAKTHROUGH \u2014 Account metadata correlated. Single-device creation fingerprint confirms Maya Kulkarni operated all three troll accounts."
+        }
+      },
+      "items": [
+        {
+          "id": "meta_account_lifecycle",
+          "label": "Account Lifespan Pattern",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "All three accounts follow an identical lifecycle: created 2 minutes before first message, deleted 6 minutes after. Zero personalization. Same obfuscated device fingerprint on all three. This is not three different people \u2014 it is one operator running a deployment routine.",
+          "rows": [
+            {
+              "key": "anon_7741 Created",
+              "value": "22:39 \u2014 2 min before message",
+              "highlight": true
+            },
+            {
+              "key": "anon_8823 Created",
+              "value": "22:42 \u2014 2 min before message",
+              "highlight": true
+            },
+            {
+              "key": "anon_9031 Created",
+              "value": "22:45 \u2014 2 min before message",
+              "highlight": true
+            },
+            {
+              "key": "All Deleted",
+              "value": "8\u201310 minutes after creation"
+            },
+            {
+              "key": "Device Fingerprint",
+              "value": "Identical across all three accounts",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "maya_kulkarni"
+        },
+        {
+          "id": "meta_fingerprint",
+          "label": "Device Fingerprint Match",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Despite using different account names, IP addresses, and browser agents, all three accounts share the same obfuscated hardware fingerprint. The obfuscation was applied manually \u2014 but the underlying signature persisted.",
+          "rows": [
+            {
+              "key": "Browser Agent",
+              "value": "Spoofed \u2014 varies per account"
+            },
+            {
+              "key": "Hardware Fingerprint",
+              "value": "Identical \u2014 same device",
+              "highlight": true
+            },
+            {
+              "key": "Canvas Signature",
+              "value": "Match confirmed across accounts"
+            },
+            {
+              "key": "Verdict",
+              "value": "One device, one operator",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "maya_kulkarni"
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": "temporal_logic",
+      "minigame": {
+        "id": "ip_trace_echo",
+        "type": "ip_trace",
+        "title": "Trace the VPN Base Connection",
+        "hint": "Despite 3 different VPN exit nodes, the underlying connection latency points to one source IP.",
+        "solution": "122.178.44.90",
+        "decoys": [
+          "185.77.23.101",
+          "103.42.11.88",
+          "122.178.44.90",
+          "91.201.55.12",
+          "198.51.100.4"
+        ],
+        "maxHints": 3,
+        "hints": [
+          "The latency fingerprint points to a Mumbai residential ISP. Look for 122.178.x.x range.",
+          "Third octet is 44 \u2014 consistent with a BSNL Bandra subscriber block.",
+          "The home IP is 122.178.44.90"
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_style_analysis",
+          "message": "BREAKTHROUGH \u2014 Base IP 122.178.44.90 confirmed. This residential address is registered to Maya Kulkarni."
+        }
+      },
+      "items": [
+        {
+          "id": "ip_vpn_rotation",
+          "label": "VPN Rotation Pattern",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "Each message uses a different VPN exit node \u2014 different country, different IP. However, the latency signature is identical across all three connections: 34\u201336ms response time. The underlying internet connection is the same. The VPN rotation is cosmetic, not structural.",
+          "rows": [
+            {
+              "key": "Connection 1 (22:41)",
+              "value": "185.77.x.x \u2014 VPN, Region A"
+            },
+            {
+              "key": "Connection 2 (22:44)",
+              "value": "103.42.x.x \u2014 VPN, Region B"
+            },
+            {
+              "key": "Connection 3 (22:47)",
+              "value": "91.201.x.x \u2014 VPN, Region C"
+            },
+            {
+              "key": "Latency All Three",
+              "value": "34\u201336ms \u2014 identical",
+              "highlight": true
+            },
+            {
+              "key": "Verdict",
+              "value": "Same base connection \u2014 VPN is cosmetic rotation",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "maya_kulkarni"
+        },
+        {
+          "id": "ip_activity_window",
+          "label": "6-Minute Activity Window",
+          "isKeyEvidence": true,
+          "isSuspectMessage": false,
+          "detail": "All three connections are active within a 6-minute window (22:41\u201322:47). The session ends abruptly at 22:49 \u2014 consistent with a scripted session manager, not a human manually disconnecting. The same 6-minute window appears in session logs from the prior week.",
+          "rows": [
+            {
+              "key": "Session Start",
+              "value": "22:41"
+            },
+            {
+              "key": "Session End",
+              "value": "22:49 \u2014 abrupt",
+              "highlight": true
+            },
+            {
+              "key": "Total Window",
+              "value": "6 minutes across all connections"
+            },
+            {
+              "key": "Prior Week",
+              "value": "Same window detected \u2014 pattern repeats",
+              "highlight": true
+            }
+          ],
+          "pointsToSuspect": "maya_kulkarni"
+        },
+        {
+          "id": "ip_vikram_home",
+          "label": "Vikram Sen Home IP \u2014 Active That Night",
+          "detail": "Vikram Sen's home broadband IP (122.177.44.90) shows activity on social media platforms between 22:30 and 23:15 \u2014 overlapping the harassment window. This initially appeared suspicious. However, the activity was on a different platform (Instagram, not the journalism platform targeted) and his IP does not appear in any of the three troll account session logs. The VPN rotation pattern used in the attack is also inconsistent with a home connection.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": "vikram_sen",
+          "rows": [
+            {
+              "key": "Vikram's Home IP",
+              "value": "122.177.44.90"
+            },
+            {
+              "key": "Activity Window",
+              "value": "22:30\u201323:15 (overlap)",
+              "highlight": true
+            },
+            {
+              "key": "Platform",
+              "value": "Instagram \u2014 not the targeted platform"
+            },
+            {
+              "key": "Troll Session Logs",
+              "value": "Vikram's IP absent from all 3",
+              "highlight": true
+            }
+          ],
+          "irrelevantReason": "Vikram's IP appears on a different platform and is absent from all three troll account session logs. The attack used VPN rotation inconsistent with a home connection."
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "time": "22:39",
+      "title": "First Account Created",
+      "description": "anon_7741 created \u2014 no activity yet.",
+      "severity": "low"
+    },
+    {
+      "time": "22:41",
+      "title": "First Threat Sent",
+      "description": "'You still think hiding names protects you?' \u2014 references source protection.",
+      "severity": "high"
+    },
+    {
+      "time": "22:42",
+      "title": "Second Account Created",
+      "description": "anon_8823 created during active session.",
+      "severity": "medium"
+    },
+    {
+      "time": "22:44",
+      "title": "Second Threat Sent",
+      "description": "References omission in unpublished draft \u2014 insider knowledge confirmed.",
+      "severity": "high"
+    },
+    {
+      "time": "22:47",
+      "title": "Third Threat Sent",
+      "description": "'You should stop before someone gets hurt.' \u2014 controlled escalation.",
+      "severity": "high"
+    },
+    {
+      "time": "22:49",
+      "title": "All Accounts Deleted",
+      "description": "Scripted deletion \u2014 all three accounts vanish simultaneously.",
+      "severity": "medium"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "maya_kulkarni",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "chat_threat_1",
+    "chat_threat_2",
+    "chat_threat_3",
+    "meta_account_lifecycle",
+    "meta_fingerprint",
+    "ip_vpn_rotation",
+    "ip_activity_window",
+    "file_account_creation",
+    "file_draft_content",
+    "file_prior_dispute",
+    "file_style_analysis"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Stalker Identified",
+      "subtitle": "Maya Kulkarni confirmed. Former colleague with draft access. Harassment stopped. Journalist protected.",
+      "label": "CASE CLOSED",
+      "xp": 12
+    },
+    "partial": {
+      "condition": "correct_suspect_evidence_lt_3",
+      "title": "Partially Resolved",
+      "subtitle": "Correct suspect but insufficient evidence trail to formally prosecute.",
+      "label": "PARTIAL",
+      "xp": 4
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Accusation",
+      "subtitle": "The real stalker was not the loudest suspect. Maya Kulkarni continues. The threats escalate.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "no_evidence",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected. The journalist remains at risk.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

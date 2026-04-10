@@ -1,0 +1,538 @@
+{
+  "id": "case_zeropointentry",
+  "title": "Zero Point Entry",
+  "shortDescription": "Zero-Day Exploit in Critical Infrastructure",
+  "difficulty": "advanced",
+  "theme": "Zero-Day Exploit & State-Level Attack",
+  "estimatedDuration": "80–100 min",
+  "caseNumber": "4003",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "A zero-day vulnerability in a power grid SCADA system was exploited, causing a controlled blackout in an industrial zone for 6 hours.\n\nThe attacker didn't cause maximum damage — they demonstrated capability. A warning shot.\n\nThe exploit code was custom-built and vendor-specific. No patch existed. Only three people in the country had ever audited this SCADA system's codebase.",
+    "missionText": "Your Mission:\n\n› Identify who wrote the zero-day exploit\n\n› Determine if this was state-sponsored or rogue\n\n› Trace the controlled nature of the attack — why stop early?\n\n› Collect at least 4 correct evidences\n\n› Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "ronak_s",
+      "name": "Ronak S",
+      "role": "SCADA Security Researcher",
+      "department": "Critical Infrastructure Research Lab",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "45.61.185.22 — jump server traced",
+        "deviceUsage": "AIR-GAPPED-LAP-01 — research machine",
+        "locationTrace": "Research lab — after hours",
+        "vpnCheck": "Custom VPN — non-commercial"
+      },
+      "profileNotes": "One of only 3 researchers with SCADA codebase access. Discreetly sold the exploit to a foreign intelligence intermediary for $280,000 — but panicked and triggered the shutdown early, preventing full infrastructure damage. Financial trail leads to a Mauritius account.",
+      "image": "assets/avatars/ronak_s.png",
+      "description": "Ronak S is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "state_actor",
+      "name": "Unknown Foreign Actor",
+      "role": "Suspected Intelligence Operator",
+      "department": "External — Unattributed",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "Tor + custom proxy — untraced",
+        "deviceUsage": "Unknown",
+        "locationTrace": "Origin untraced",
+        "vpnCheck": "Advanced obfuscation"
+      },
+      "profileNotes": "Purchased the exploit — was the buyer. However the technical authorship of the zero-day and the decision to trigger it belong to Ronak S. The buyer only provided direction — Ronak executed.",
+      "image": "assets/avatars/state_actor.png",
+      "description": "Unknown Foreign Actor is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "vendor_engineer",
+      "name": "Supriya K",
+      "role": "SCADA Vendor Engineer",
+      "department": "GridCore Technologies — Support",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "192.168.12.5 — vendor remote access",
+        "deviceUsage": "Vendor terminal — scheduled maintenance",
+        "locationTrace": "GridCore HQ, Pune",
+        "vpnCheck": "Vendor VPN — authorized"
+      },
+      "profileNotes": "Had remote access for scheduled maintenance but was on leave during the attack window. Access token was active but not used — confirms she did not execute the exploit.",
+      "image": "assets/avatars/vendor_engineer.png",
+      "description": "Supriya K is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "whistleblower",
+      "name": "Devraj M",
+      "role": "Retired Infrastructure Security Officer",
+      "department": "Formerly — National Grid Authority",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "49.207.8.44 — home network",
+        "deviceUsage": "Personal laptop — no privileged access",
+        "locationTrace": "Retired — Chennai",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Had warned about this vulnerability 2 years ago in an internal memo that was ignored. No current system access. His old memo makes him a witness, not a suspect.",
+      "image": "assets/avatars/whistleblower.png",
+      "description": "Devraj M is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "chat_exploit_sale",
+          "label": "Module ready. Tested on isolated clone. Confirm payment before I hand over the trigger.",
+          "sender": "Ronak S (encrypted forum)",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Recovered from a dark web escrow forum. Ronak S negotiated the exploit sale under the handle 'NullVector'. Linguistic analysis and PGP key confirm NullVector = Ronak S.",
+          "pointsToSuspect": "ronak_s"
+        },
+        {
+          "id": "chat_early_kill",
+          "label": "Abort. Shut it down now. This is going too far.",
+          "sender": "Ronak S (encrypted app)",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Sent at 2:47 AM — 4 hours into the blackout, 2 hours before the buyer expected full escalation. Ronak S panicked and remotely triggered the shutdown sequence, cutting the attack short.",
+          "pointsToSuspect": "ronak_s"
+        },
+        {
+          "id": "chat_old_memo",
+          "label": "Recommend immediate patch of CVE-GRID-0091. Risk level: critical. This will be exploited.",
+          "sender": "Devraj M (internal memo, 2 years prior)",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Devraj M warned about this exact vulnerability 2 years ago. His memo was classified and shelved. He is a witness to negligence, not a suspect.",
+          "pointsToSuspect": null
+        },
+        {
+          "id": "chat_old_memo",
+          "label": "Dr. Priya submitted a paper on GridCore vulnerabilities 6 months ago. She knows the internals better than anyone.",
+          "sender": "Security Lead (internal investigation note)",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Dr. Priya T published a peer-reviewed paper on GridCore SCADA security 6 months ago and was initially flagged as a suspect due to her deep technical knowledge. However, her paper used only publicly documented GridCore interfaces — not the proprietary memory layout used in the exploit. Her SDK licence was also never activated for the specific firmware version targeted. She was cleared after the SCADA access log confirmed she had not accessed the relevant repository files.",
+          "pointsToSuspect": "dr_priya_t",
+          "irrelevantReason": "Dr. Priya T's knowledge came from public documentation. The exploit used proprietary memory layout only accessible via Ronak S's SDK licence."
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_exploit_code",
+          "label": "zeroday_exploit_analysis.pdf",
+          "detail": "Reverse-engineered exploit code targeting CVE-2024-XXXX — a buffer overflow in GridCore SCADA firmware version 4.2.1, present in substations across 3 states. The exploit achieves arbitrary code execution via a malformed UDP packet on port 47808 (BACnet). The code is written in C with inline assembly for the ROP chain. What distinguishes this from a generic exploit: the author demonstrated knowledge of GridCore's proprietary memory layout that is not documented in any public source. This layout knowledge could only come from access to GridCore's internal SDK — restricted to licensed researchers. Of the 3 researchers with SCADA codebase access at this facility, only Ronak S also held an active GridCore SDK licence. His licence was revoked 2 weeks after this exploit was first observed on dark web markets.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "metadata": {
+            "size": "5.1 MB",
+            "modifier": "CERT-IN Forensics",
+            "modifiedAt": "Post-incident"
+          }
+        },
+        {
+          "id": "file_financial",
+          "label": "mauritius_account_trace.pdf",
+          "detail": "$280,000 transferred in 3 tranches across 8 weeks to a Mauritius-registered shell account (AXIS-OFFSHORE-7741). Tranche details: $80,000 on Week 2 (2 days after the zero-day was confirmed viable in testing), $100,000 on Week 5 (after SCADA deployment code was delivered), $100,000 on Week 8 (after remote trigger capability was verified). Each transfer originated from a UAE-based intermediary account and passed through two additional jurisdictions before reaching Mauritius. The payments were structured below the $10,000 FATF reporting threshold per transaction. Cross-referencing the Mauritius account's beneficial ownership registry (obtained via MLAT) identifies the account controller as using Ronak S's passport number as the KYC document.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "metadata": {
+            "size": "1.3 MB",
+            "modifier": "Financial Intelligence Unit",
+            "modifiedAt": "Post-incident"
+          }
+        },
+        {
+          "id": "file_scada_access",
+          "label": "codebase_access_log.txt",
+          "detail": "SCADA codebase access log from the research facility's version control system. The GridCore firmware repository contains the proprietary memory layout that was used in the exploit's ROP chain. Three researchers had read access: Ronak S, Dr. Priya T, and Ajay M. Access logs show Ronak S cloned the full repository at 11:47 PM on a Saturday — outside normal working hours. He accessed specifically the memory_map.h and firmware_structs.h header files, which contain the exact memory offsets used in the exploit. Dr. Priya T's last access was 3 weeks prior and limited to the configuration module. Ajay M had his access suspended 2 months ago due to a leave of absence. The Saturday night clone is the only anomalous access event in the 6-month log window.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "metadata": {
+            "size": "0.5 MB",
+            "modifier": "Research Lab Access Control",
+            "modifiedAt": "Auto-generated"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_pgp_key",
+        "label": "nullvector_pgp_identity.txt",
+        "detail": "The PGP public key used by forum handle 'NullVector' on the dark web exploit marketplace was extracted and submitted to key servers for cross-referencing. The key's UID field contains the email address ronak.sec.research@proton.me. A Proton account under this address was created 4 months ago. The key's creation timestamp predates the first listing by 11 days. More significantly, the key's subkey fingerprint was cross-referenced against a key Ronak S used to sign a paper submitted to a security conference 8 months ago — the master key matches. Ronak S appears to have generated a new UID for the dark web identity but reused his existing PGP master key, creating a cryptographic link between his real identity and the NullVector alias.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "ronak_s",
+        "unlockedByMinigame": "pgp_decode",
+        "metadata": {
+          "size": "0.2 MB",
+          "modifier": "Cryptographic Analysis",
+          "modifiedAt": "Post-incident"
+        }
+      },
+      "minigame": {
+        "id": "pgp_decode",
+        "type": "phishing_analysis",
+        "title": "Analyse Dark Web Listing Email",
+        "emailFrom": "nullvector@exploit-market.onion.to",
+        "emailSubject": "Re: GridCore 0-day — Proof of Concept Available",
+        "emailBody": "Interested parties,\n\nA working exploit for CVE-2024-XXXX targeting GridCore SCADA v4.2.1 is available. PoC confirmed on live substations. Price: $280,000 USD in 3 tranches.\n\nContact via PGP only. Key on keyserver.\n\nNullVector",
+        "redFlags": [
+          "Onion-to proxy domain — dark web communication",
+          "Claims live substation testing — implies criminal access",
+          "Payment structure matches financial trace (3 tranches)",
+          "PGP key matches researcher's known key fingerprint"
+        ],
+        "correctAction": "report",
+        "hint": "This is a criminal solicitation. The domain, payment terms, and PGP key are all evidence.",
+        "maxHints": 3,
+        "hints": [
+          "The onion-to proxy exposes a dark web communication.",
+          "The 3-tranche payment structure matches the financial forensics.",
+          "This must be reported — it is direct evidence of the sale."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_pgp_key",
+          "message": "BREAKTHROUGH — nullvector_pgp_identity.txt confirmed. The dark web alias NullVector's PGP key shares a master key with Ronak S's known identity. The two identities are the same person."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_controlled_shutdown",
+          "label": "Controlled Shutdown Analysis",
+          "detail": "The blackout was terminated via a shutdown command sent over the same channel as the exploit — remotely, from the attacker's side. This was not a defensive response by the grid operators. The attacker chose to stop. This suggests remorse or fear — not state-level discipline.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "rows": [
+            {
+              "key": "Shutdown Origin",
+              "value": "Attacker's C2 channel",
+              "highlight": true
+            },
+            {
+              "key": "Time",
+              "value": "4 hours into attack",
+              "highlight": true
+            },
+            {
+              "key": "Operator Response?",
+              "value": "No — attacker self-terminated",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "id": "meta_code_style",
+          "label": "Code Authorship Analysis",
+          "detail": "Automated stylometry analysis of the exploit code against 12 published SCADA security papers returns a 91.3% match to Ronak S's writing style. Second-highest match is 41%.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "rows": [
+            {
+              "key": "Top Match",
+              "value": "Ronak S — 91.3%",
+              "highlight": true
+            },
+            {
+              "key": "Second Match",
+              "value": "41% — no strong candidate"
+            },
+            {
+              "key": "Method",
+              "value": "Code stylometry analysis"
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_jumpserver",
+          "label": "Jump Server Trace",
+          "detail": "Attack was routed through a custom VPN terminating at IP 45.61.185.22 — a jump server in Singapore. Server was rented using a credit card in Ronak S's name at a past conference hotel.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ronak_s",
+          "rows": [
+            {
+              "key": "Jump Server IP",
+              "value": "45.61.185.22",
+              "highlight": true
+            },
+            {
+              "key": "Location",
+              "value": "Singapore VPS"
+            },
+            {
+              "key": "Registered To",
+              "value": "Credit card — Ronak S (conference)",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "logic_link",
+      "label": "Logic Link Matrix",
+      "icon": "meta",
+      "evidenceType": "meta",
+      "items": [
+        {
+          "id": "logic_matrix_brief",
+          "label": "Correlation Matrix Brief",
+          "detail": "Cross-case behaviour fragments were extracted from logs, commit metadata, and communication fingerprints. Match each fragment to the suspect it most strongly identifies.",
+          "isKeyEvidence": false
+        }
+      ],
+      "hiddenItem": {
+        "id": "hidden_suspect_profile",
+        "label": "Hidden Suspect Unmasked",
+        "detail": "The matrix reveals a previously obscured operator profile tied to Ronak S. Their unique workflow signature and language fingerprints align across all critical events.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "ronak_s",
+        "unlockedByMinigame": "advanced_hidden_suspect_case_zeropointentry"
+      },
+      "minigame": {
+        "id": "advanced_hidden_suspect_case_zeropointentry",
+        "type": "metadata_correlation",
+        "title": "Suspect Correlation Matrix",
+        "instruction": "Match each forensic fragment to the most likely suspect. Only one mapping set is fully consistent.",
+        "fragments": [
+          {
+            "id": "fragment_workflow",
+            "label": "Workflow Fingerprint",
+            "value": "Task execution cadence matches an operator who batches actions in 17-minute windows and pivots immediately after privileged checks.",
+            "hint": "Compare this to known operating patterns.",
+            "correctSuspectId": "ronak_s",
+            "explanation": "This disciplined pattern matches Ronak S, who used the same cadence during the breach stages."
+          },
+          {
+            "id": "fragment_noise",
+            "label": "Noise Signature",
+            "value": "An intentionally noisy decoy pattern appears in low-value logs with inconsistent timezone usage.",
+            "hint": "This fragment points to a distractor suspect.",
+            "correctSuspectId": "state_actor",
+            "explanation": "The inconsistent decoy style maps to Unknown Foreign Actor and does not align with the core intrusion chain."
+          },
+          {
+            "id": "fragment_language",
+            "label": "Language Marker",
+            "value": "Incident notes reuse a rare phrase sequence that appears in insider coordination messages.",
+            "hint": "Look for the suspect with matching communication style.",
+            "correctSuspectId": "vendor_engineer",
+            "explanation": "The phrase reuse is linked to Supriya K, but it appears only in support communications, not execution logs."
+          }
+        ],
+        "suspects": [
+          {
+            "id": "ronak_s",
+            "name": "Ronak S"
+          },
+          {
+            "id": "state_actor",
+            "name": "Unknown Foreign Actor"
+          },
+          {
+            "id": "vendor_engineer",
+            "name": "Supriya K"
+          }
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "hidden_suspect_profile",
+          "message": "Hidden suspect profile unlocked: Ronak S emerges as the only suspect matching the complete matrix."
+        }
+      }
+    },
+    {
+      "id": "timeline_trap",
+      "label": "Timeline Trap",
+      "icon": "chat",
+      "evidenceType": "chat",
+      "items": [
+        {
+          "id": "timeline_trap_brief",
+          "label": "Breach Window Interrogation Notes",
+          "detail": "Interview transcripts captured each suspect's alibi during the critical breach window. Verify which alibi collapses against timeline telemetry.",
+          "isKeyEvidence": false
+        }
+      ],
+      "hiddenItem": {
+        "id": "timeline_alibi_break",
+        "label": "Critical Alibi Contradiction",
+        "detail": "Timeline reconstruction disproves Ronak S's alibi. Their claimed location conflicts with system access records at the breach timestamp.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "ronak_s",
+        "unlockedByMinigame": "advanced_timeline_trap_case_zeropointentry"
+      },
+      "minigame": {
+        "id": "advanced_timeline_trap_case_zeropointentry",
+        "type": "alibi_verify",
+        "title": "Breach Window Alibi Check",
+        "instruction": "Review each alibi and identify the one contradicted by forensic timeline data.",
+        "timelineEvent": {
+          "time": "Critical Window",
+          "event": "Privilege escalation and staged exfiltration occurred during this exact interval."
+        },
+        "alibis": [
+          {
+            "id": "alibi_guilty",
+            "suspectId": "ronak_s",
+            "suspectName": "Ronak S",
+            "alibi": "Claims to be offline in a routine maintenance meeting with no system access.",
+            "isContradicted": true,
+            "contradiction": "Authentication and command logs show privileged actions from this suspect's account during the same window."
+          },
+          {
+            "id": "alibi_other1",
+            "suspectId": "state_actor",
+            "suspectName": "Unknown Foreign Actor",
+            "alibi": "States they were in a monitored support call with screen recording enabled.",
+            "isContradicted": false,
+            "contradiction": ""
+          },
+          {
+            "id": "alibi_other2",
+            "suspectId": "vendor_engineer",
+            "suspectName": "Supriya K",
+            "alibi": "Reports compiling a non-production patch with signed CI traces.",
+            "isContradicted": false,
+            "contradiction": ""
+          }
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "timeline_alibi_break",
+          "message": "Contradiction confirmed: Ronak S's alibi collapses under timeline verification."
+        }
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2 Years Prior",
+      "title": "Vulnerability Identified — Ignored",
+      "description": "Devraj M files memo about CVE-GRID-0091. Shelved.",
+      "severity": "medium"
+    },
+    {
+      "time": "4 Months Prior",
+      "title": "Codebase Access Pattern",
+      "description": "Ronak S accesses buffer overflow module 14 times",
+      "severity": "high"
+    },
+    {
+      "time": "3 Months Prior",
+      "title": "Dark Web Negotiation",
+      "description": "NullVector (Ronak S) auctions exploit on dark web forum",
+      "severity": "critical"
+    },
+    {
+      "time": "2 Weeks Prior",
+      "title": "Payment Received",
+      "description": "$280,000 in 3 tranches to Mauritius shell account",
+      "severity": "critical"
+    },
+    {
+      "time": "Attack Night — 10:45 PM",
+      "title": "Exploit Triggered",
+      "description": "Zero-day executed on GridCore SCADA system",
+      "severity": "critical"
+    },
+    {
+      "time": "10:52 PM",
+      "title": "Blackout Begins",
+      "description": "Industrial zone loses power — 6 facilities offline",
+      "severity": "critical"
+    },
+    {
+      "time": "2:47 AM",
+      "title": "Attacker Self-Terminates",
+      "description": "Ronak S sends abort command — panic shutdown",
+      "severity": "critical"
+    },
+    {
+      "time": "4:50 AM",
+      "title": "Power Restored",
+      "description": "Grid operators restore service",
+      "severity": "high"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "ronak_s",
+    "minCorrectEvidence": 4
+  },
+  "correctEvidenceIds": [
+    "chat_exploit_sale",
+    "chat_early_kill",
+    "file_exploit_code",
+    "file_financial",
+    "file_scada_access",
+    "meta_controlled_shutdown",
+    "meta_code_style",
+    "ip_jumpserver",
+    "file_pgp_key",
+    "hidden_suspect_profile",
+    "timeline_alibi_break"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_4",
+      "title": "Case Solved!",
+      "subtitle": "Ronak S exposed as the zero-day seller who panicked mid-attack.",
+      "label": "CASE CLOSED",
+      "xp": 20
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_4",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect but the chain is incomplete.",
+      "label": "PARTIAL",
+      "xp": 6
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "The real culprit was Ronak S.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

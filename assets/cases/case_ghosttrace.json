@@ -1,0 +1,469 @@
+{
+  "id": "case_ghosttrace",
+  "title": "Operation GhostTrace",
+  "shortDescription": "Insider Database Breach",
+  "difficulty": "easy",
+  "theme": "Insider Data Leak",
+  "estimatedDuration": "45–60 min",
+  "caseNumber": "1004",
+  "status": "Active",
+
+  "timeLimitSeconds": null,
+
+  "briefing": {
+    "incidentSummary": "A classified internal database was accessed illegally.\n\nSuspicions point to an internal breach — someone with inside access and motive.\n\nAll systems were live. The attacker knew the layout.",
+    "missionText": "Your Mission:\n\n› Identify the culprit\n\n› Use evidence wisely — some data may be misleading\n\n› Collect at least 3 correct evidences\n\n› Flag the right suspect to close the case"
+  },
+
+  "suspects": [
+    {
+      "id": "ankita_e",
+      "name": "Ankita E",
+      "role": "Finance Analyst",
+      "department": "Finance Department • Mumbai HQ",
+      "riskLevel": "medium",
+      "initialSuspicion": 0.05,
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "202.56.23.101 — 10:45 AM",
+        "deviceUsage": "FIN-WS-114 — 09:15–10:50 AM",
+        "locationTrace": "Mumbai Office WiFi",
+        "vpnCheck": "No foreign VPN detected"
+      },
+      "profileNotes": "Had direct access to the finance workstation FIN-WS-114. Login session overlaps exactly with the time of credential export. Modified finance_report_q3.pdf at 09:31 AM.",
+      "imagePath": "assets/avatars/ankita_e.png",
+      "description": "Ankita E is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "dhruv_a",
+      "name": "Dhruv A",
+      "role": "System Administrator",
+      "department": "IT Department • Mumbai HQ",
+      "riskLevel": "high",
+      "initialSuspicion": 0.05,
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "172.16.44.21 — 09:45 AM",
+        "deviceUsage": "IT-WS-001 — 08:00–11:00 AM",
+        "locationTrace": "IT Floor, Mumbai HQ",
+        "vpnCheck": "Admin VPN active"
+      },
+      "profileNotes": "Signed and deployed system_patch.exe. High system access but no evidence of finance data interaction. Patch contained an unusual outbound connection module — warrants scrutiny but not conclusive.",
+      "imagePath": "assets/avatars/dhruv_a.png",
+      "description": "Dhruv A is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "manav_r",
+      "name": "Manav R",
+      "role": "Operations Manager",
+      "department": "Operations • Mumbai HQ",
+      "riskLevel": "medium",
+      "initialSuspicion": 0.05,
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "172.16.12.55 — 10:00 AM",
+        "deviceUsage": "OPS-WS-042 — 09:00–11:30 AM",
+        "locationTrace": "Operations Floor, Mumbai HQ",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Present in office during the breach window. No direct access to finance systems. Alibi partially corroborated by meeting logs.",
+      "imagePath": "assets/avatars/manav_r.png",
+      "description": "Manav R is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "ayon_k",
+      "name": "Ayon K",
+      "role": "Junior Developer",
+      "department": "Engineering • Mumbai HQ",
+      "riskLevel": "low",
+      "initialSuspicion": 0.05,
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "172.16.88.10 — 09:30 AM",
+        "deviceUsage": "ENG-WS-077 — 08:30–12:00 PM",
+        "locationTrace": "Engineering Floor, Mumbai HQ",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "No access to finance systems. Committed code during breach window — alibi strong. Low threat level.",
+      "imagePath": "assets/avatars/ayon_k.png",
+      "description": "Ayon K is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "chat_patch",
+          "label": "Patch deployed successfully.",
+          "sender": "Admin",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Routine system message. Patch deployed by Dhruv A at 09:45 AM.",
+          "pointsToSuspect": null,
+          "irrelevantReason": "Standard deployment message with no link to the breach.",
+          "suspicionEffects": {}
+        },
+        {
+          "id": "chat_noticed",
+          "label": "I noticed.",
+          "sender": "Ghost",
+          "isKeyEvidence": false,
+          "isSuspect": true,
+          "detail": "Terse acknowledgement. Ghost user was monitoring system activity.",
+          "pointsToSuspect": null,
+          "irrelevantReason": "Too vague to assign to any specific suspect.",
+          "suspicionEffects": {}
+        },
+        {
+          "id": "chat_finance",
+          "label": "Check your finance workstation.",
+          "sender": "Ghost",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Ghost directs attention to the finance workstation — FIN-WS-114. This is the exact machine used by Ankita E. Knowledge of this internal target suggests insider familiarity.",
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.12,
+            "dhruv_a": -0.05
+          }
+        },
+        {
+          "id": "chat_canary",
+          "label": "You left a door open.",
+          "sender": "Ghost",
+          "isKeyEvidence": false,
+          "isSuspect": true,
+          "detail": "Metaphorical reference to an exploited vulnerability. Possibly referencing the patch that introduced a backdoor module.",
+          "pointsToSuspect": null,
+          "irrelevantReason": "Ambiguous message not conclusively linked to any suspect.",
+          "suspicionEffects": {}
+        },
+        {
+          "id": "chat_offshore",
+          "label": "For the next phase, transfer to offshore account.",
+          "sender": "Ghost",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Direct instruction to transfer funds to an offshore account. Cross-references the anomaly found in finance_report_q3.pdf pointing to ACC-4482-X.",
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.12,
+            "manav_r": -0.05,
+            "ayon_k": -0.05
+          }
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_finance",
+          "label": "finance_report_q3.pdf",
+          "detail": "Modified by Ankita E at 09:31 AM. Contains three anomalies: ₹2.3 Crore transferred to offshore ACC-4482-X, unscheduled payment to Northstar Solutions, and 14 duplicate reimbursements on 14 Aug.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.20,
+            "dhruv_a": 0.05
+          },
+          "metadata": {
+            "size": "12 MB",
+            "modifier": "Ankita E",
+            "modifiedAt": "09:31 AM"
+          }
+        },
+        {
+          "id": "file_patch",
+          "label": "system_patch.exe",
+          "detail": "Signed by Dhruv A (Admin). Contains an unusual outbound connection module — not typical for an internal patch. Warrants investigation but no direct link to financial data.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": "dhruv_a",
+          "irrelevantReason": "Suspicious but no direct link to the credential export or offshore transfer.",
+          "suspicionEffects": {
+            "dhruv_a": 0.15
+          },
+          "metadata": {
+            "size": "4.2 MB",
+            "modifier": "Dhruv A (Admin)",
+            "modifiedAt": "09:45 AM"
+          }
+        },
+        {
+          "id": "file_debug",
+          "label": "debug_log.txt",
+          "detail": "Log shows unexpected privilege escalation, hash mismatch in agent.dll, and outbound connection to 185.193.127.44 at 01:14 AM. Key entry: credentials export initiated from FIN-WS-114 at 10:43 AM.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.18
+          },
+          "metadata": {
+            "size": "1.1 MB",
+            "modifier": "System",
+            "modifiedAt": "Auto-generated"
+          }
+        },
+        {
+          "id": "file_cache",
+          "label": "cache_dump.bin",
+          "detail": "Contains employee credential database fragments. Dump timestamp 10:44–10:46 AM. Exfiltration path: FIN-WS-114 → 172.16.44.21.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": null,
+          "irrelevantReason": "Shows what was exfiltrated but not who initiated it — corroborating only.",
+          "suspicionEffects": {
+            "ankita_e": 0.15
+          },
+          "metadata": {
+            "size": "88 MB",
+            "modifier": "System",
+            "modifiedAt": "10:44–10:46 AM"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_credentials",
+        "label": "credentials.pdf",
+        "detail": "DECRYPTED — Internal Credential Export Log. Exported by Ankita E (Employee ID AE-4471) from workstation FIN-WS-114 at 10:43:22 AM. The export contains full DB admin credentials for FINDB-PROD-01 — the production financial database. The credentials were written to a portable archive and transferred via SMB to 172.16.44.21 before being routed to external IP 202.56.23.101 — an offshore server with no legitimate business relationship to the company. The export log shows 14,847 employee financial records were accessed. Most critically, the log confirms the credentials were used to execute the three anomalous transactions found in finance_report_q3.pdf — connecting Ankita E directly to the data exfiltration and the offshore account transfer. This file is the single most important piece of evidence in the case — it closes the loop between database access, credential theft, and the offshore fund transfer.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "ankita_e",
+        "unlockedByMinigame": "decryption",
+        "suspicionEffects": {
+          "ankita_e": 0.25,
+          "dhruv_a": -0.15
+        },
+        "metadata": {
+          "size": "0.3 MB",
+          "modifier": "Ankita E",
+          "modifiedAt": "10:43 AM"
+        }
+      },
+      "minigame": {
+        "id": "decryption",
+        "type": "caesar_cipher",
+        "title": "Unlock Hidden Clue",
+        "cipherText": "Dwwdfkphqw",
+        "hint": "Caesar shift by -3. Decode to unlock the filename.",
+        "solution": "Attachment",
+        "maxHints": 3,
+        "hints": [
+          "It's a simple shift cipher. Try moving letters backward.",
+          "The shift is exactly 3 positions back in the alphabet.",
+          "Dwwdfkphqw → subtract 3 → becomes A..."
+        ],
+        "suspicionEffects": {
+          "ankita_e": 0.12,
+          "dhruv_a": -0.15,
+          "manav_r": -0.05,
+          "ayon_k": -0.05
+        },
+        "onSuccess": {
+          "unlocksHiddenItem": "file_credentials",
+          "message": "BREAKTHROUGH — credentials_export_log.pdf decrypted. Ankita E's credential export directly links her to the offshore transfer. Case evidence chain is now complete."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_device",
+          "label": "Device",
+          "detail": "Workstation FIN-WS-114. Located in Finance Dept., Mumbai HQ. Access controlled by biometric + PIN.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": null,
+          "irrelevantReason": "Describes the machine but not who used it during the breach.",
+          "suspicionEffects": {},
+          "rows": [
+            { "key": "Workstation ID", "value": "FIN-WS-114" },
+            { "key": "Location",       "value": "Finance Dept. Mumbai HQ" },
+            { "key": "Access Control", "value": "Biometric + PIN" }
+          ]
+        },
+        {
+          "id": "meta_os",
+          "label": "OS",
+          "detail": "Windows 11 Pro, Build 22621. Last updated 2024-01-15. Patch KB5034123 applied.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": null,
+          "irrelevantReason": "OS details are not linked to any suspect or the breach.",
+          "suspicionEffects": {},
+          "rows": [
+            { "key": "OS",          "value": "Windows 11 Pro (Build 22621)" },
+            { "key": "Last Update", "value": "2024-01-15 08:40 AM" },
+            { "key": "Patch Level", "value": "KB5034123 applied" }
+          ]
+        },
+        {
+          "id": "meta_lastuser",
+          "label": "Last User",
+          "detail": "Last login on FIN-WS-114 was Ankita E, from 09:15 AM to 11:02 AM. This session window covers the exact time of the credential export at 10:43 AM.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.20,
+            "manav_r": -0.05,
+            "ayon_k": -0.05
+          },
+          "rows": [
+            { "key": "Last Login User", "value": "Ankita E",           "highlight": true },
+            { "key": "Login Time",      "value": "09:15 AM – 11:02 AM" },
+            { "key": "Session Type",    "value": "Active" }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_internal",
+          "label": "Internal Origin",
+          "detail": "Source IP 172.16.44.21 maps to FIN-WS-114 on the internal LAN. This is the originating machine for the exfiltration path found in cache_dump.bin.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.18
+          },
+          "rows": [
+            { "key": "Source IP",  "value": "172.16.44.21" },
+            { "key": "MAC",        "value": "00-25-96-FF-12-34" },
+            { "key": "Hostname",   "value": "FIN-WS-114.corp.local" },
+            { "key": "Location",   "value": "Internal LAN – Finance Floor" }
+          ]
+        },
+        {
+          "id": "ip_external",
+          "label": "External Hop",
+          "detail": "Traffic hopped to 202.56.23.101, geolocated to a public cafe WiFi near the office. This external IP also appears in credentials.pdf as the destination of the exfiltrated data.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "ankita_e",
+          "suspicionEffects": {
+            "ankita_e": 0.18,
+            "dhruv_a": -0.10
+          },
+          "rows": [
+            { "key": "Next Hop IP", "value": "202.56.23.101",                  "highlight": true },
+            { "key": "GeoIP",       "value": "Mumbai, Maharashtra, India" },
+            { "key": "ISP",         "value": "Public WiFi — Cafe near office", "highlight": true }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+
+  "timeline": [
+    {
+      "time": "08:15 AM",
+      "title": "Deleted Files",
+      "description": "Files removed on system 4D-32",
+      "severity": "low"
+    },
+    {
+      "time": "09:15 AM",
+      "title": "Workstation Login",
+      "description": "Ankita E logs into FIN-WS-114",
+      "severity": "medium"
+    },
+    {
+      "time": "09:31 AM",
+      "title": "Finance Report Modified",
+      "description": "finance_report_q3.pdf edited — anomalous entries inserted",
+      "severity": "high"
+    },
+    {
+      "time": "09:32 AM",
+      "title": "New Device Login",
+      "description": "Access from unknown workstation",
+      "severity": "medium"
+    },
+    {
+      "time": "09:45 AM",
+      "title": "Patch Deployed",
+      "description": "system_patch.exe deployed by Dhruv A",
+      "severity": "low"
+    },
+    {
+      "time": "10:43 AM",
+      "title": "Credential Export",
+      "description": "credentials.pdf exported from FIN-WS-114",
+      "severity": "critical"
+    },
+    {
+      "time": "10:44 AM",
+      "title": "Cache Dump",
+      "description": "Employee credential DB fragments dumped",
+      "severity": "critical"
+    },
+    {
+      "time": "10:45 AM",
+      "title": "Suspicious IP Activity",
+      "description": "Login detected from 202.56.23.101",
+      "severity": "high"
+    }
+  ],
+
+  "winCondition": {
+    "guiltySuspectId": "ankita_e",
+    "minCorrectEvidence": 3
+  },
+
+  "correctEvidenceIds": [
+    "file_finance",
+    "chat_finance",
+    "chat_offshore",
+    "file_debug",
+    "meta_lastuser",
+    "ip_internal",
+    "ip_external",
+    "file_credentials"
+  ],
+
+  "outcomes": {
+    "perfect": {
+      "title": "Case Solved!",
+      "subtitle": "Correct suspect identified with sufficient evidence chain.",
+      "label": "CASE CLOSED",
+      "xp": 10
+    },
+    "partial": {
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect, but not enough evidence to close the case.",
+      "label": "PARTIAL",
+      "xp": 3
+    },
+    "wrongAccusation": {
+      "title": "Wrong Suspect",
+      "subtitle": "You flagged the wrong person. The real culprit was Ankita E.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "title": "Case Gone Cold",
+      "subtitle": "No relevant evidence was collected to support the accusation.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

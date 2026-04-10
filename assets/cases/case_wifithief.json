@@ -1,0 +1,333 @@
+{
+  "id": "case_wifithief",
+  "title": "The WiFi Thief",
+  "shortDescription": "Home Network Intrusion",
+  "difficulty": "easy",
+  "theme": "Unauthorized Network Access",
+  "estimatedDuration": "15\u201320 min",
+  "caseNumber": "1002",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "A family noticed their internet was unusually slow for weeks.\n\nA network scan revealed an unknown device had been connected to their home WiFi \u2014 downloading large files late at night.\n\nThe device was traced to someone nearby.",
+    "missionText": "Your Mission:\n\n\u203a Identify the unauthorized device\n\n\u203a Trace it to its owner\n\n\u203a Collect at least 3 correct evidences\n\n\u203a Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "neil_v",
+      "name": "Neil V",
+      "role": "Neighbor",
+      "department": "Flat 4B \u2022 Same Building",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "192.168.0.109 \u2014 01:15 AM",
+        "deviceUsage": "NEIL-LAPTOP \u2014 nightly 12:00\u20133:00 AM",
+        "locationTrace": "Within WiFi range \u2014 Flat 4B",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Device MAC address registered to a laptop purchased under Neil V's name. Downloads averaged 4GB per night \u2014 mostly pirated movies.",
+      "image": "assets/avatars/neil_v.png",
+      "description": "Neil V is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "delivery_guy",
+      "name": "Rohan D",
+      "role": "Delivery Worker",
+      "department": "External \u2014 Building Visitor",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "192.168.0.201 \u2014 06:30 PM",
+        "deviceUsage": "Android Phone \u2014 brief connection",
+        "locationTrace": "Building Lobby",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Connected briefly while making a delivery. Only 2MB data used. No suspicious activity.",
+      "image": "assets/avatars/delivery_guy.png",
+      "description": "Rohan D is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "guest_user",
+      "name": "Preethi A",
+      "role": "Family Friend",
+      "department": "Occasional Visitor",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "192.168.0.77 \u2014 04:00 PM",
+        "deviceUsage": "iPhone \u2014 weekend visits only",
+        "locationTrace": "Living Room",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Has the WiFi password legitimately. Only visits on weekends. No nighttime activity.",
+      "image": "assets/avatars/guest_user.png",
+      "description": "Preethi A is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_routerlog",
+          "label": "router_access_log.txt",
+          "detail": "Router logs show an unknown device (MAC: 44:D9:E7:2A:BC:01) first connected on the 14th at 00:12 AM.\nThe device has connected consistently every night between midnight and 3 AM, totaling 38 sessions.\nIt authenticated using the correct WPA2 key (not brute force), with signal strength indicating a nearby unit rather than inside the home.\nThe device was not recognized by the owner and appeared in DHCP records with the hostname “NEIL-LAPTOP.”",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "neil_v",
+          "metadata": {
+            "size": "0.3 MB",
+            "modifier": "Router Firmware",
+            "modifiedAt": "Auto-generated"
+          }
+        },
+        {
+          "id": "file_maclookup",
+          "label": "mac_address_lookup.txt",
+          "detail": "MAC OUI lookup for 44:D9:E7:2A:BC:01 identifies the manufacturer as Dell Inc.\nThe OUI corresponds to a batch of Dell Inspiron 15 3520 units shipped to local retail stores between March and May last year.\nSales records from a nearby authorised Dell outlet show one unit from this batch was purchased on 12th April by Neil V, whose address matches Flat 302 (adjacent unit).\nThe MAC address is confirmed genuine (not spoofed), as the OUI aligns with the hardware-level assignment.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "neil_v",
+          "metadata": {
+            "size": "0.1 MB",
+            "modifier": "Retailer DB",
+            "modifiedAt": "12 Mar 2024"
+          }
+        },
+        {
+          "id": "file_bandwidth",
+          "label": "bandwidth_report.pdf",
+          "detail": "ISP report shows unusually high nightly usage (00:00–03:00 AM) averaging 3.8 GB, compared to only ~400 MB during daytime.\nThe usage pattern indicates sustained high-throughput activity, consistent with torrenting or large downloads rather than normal browsing.\nOn nights when the external device was not connected (e.g., power outage, router restart), usage during this period dropped to near zero.\nThis direct correlation links the unidentified external device to the abnormal bandwidth consumption.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": null,
+          "metadata": {
+            "size": "0.5 MB",
+            "modifier": "ISP System",
+            "modifiedAt": "Monthly"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_devicename",
+        "label": "dhcp_hostname_log.txt",
+        "detail": "DHCP server lease table extracted from the router's admin panel. Lease record for MAC 44:D9:E7:2A:BC:01 shows the device hostname field as 'NEIL-LAPTOP' \u2014 the default hostname set during Windows setup, which typically uses the owner's registered name. Lease duration: 8 hours, renewed nightly. First lease issued: 14th of last month at 00:13 AM. The hostname is not configurable by the router owner \u2014 it is broadcast by the connecting device itself. Cross-referencing the name 'Neil' with residents of the building identified one match: Neil V, Flat 302, directly adjacent to the victim's unit.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "neil_v",
+        "unlockedByMinigame": "network_decode",
+        "metadata": {
+          "size": "0.1 MB",
+          "modifier": "Router DHCP",
+          "modifiedAt": "Auto-generated"
+        }
+      },
+      "minigame": {
+        "id": "network_decode",
+        "type": "caesar_cipher",
+        "title": "Decode Device Hostname",
+        "cipherText": "Qhlo-Odswrs",
+        "hint": "Caesar shift -3. What is the device's hostname?",
+        "solution": "Neil-Laptop",
+        "maxHints": 3,
+        "hints": [
+          "It is the name of a person followed by a device type.",
+          "Shift each letter 3 positions backward.",
+          "Q\u2192N, h\u2192e, l\u2192i..."
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_devicename",
+          "message": "BREAKTHROUGH \u2014 dhcp_hostname_log.txt confirmed. NEIL-LAPTOP from Flat 302 is the device stealing bandwidth every night. Suspect identity is now locked."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_signal",
+          "label": "Signal Strength Log",
+          "detail": "The unauthorized device consistently showed -48 dBm signal strength \u2014 indicating it was within 10 meters of the router. Flat 4B is directly adjacent.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "neil_v",
+          "rows": [
+            {
+              "key": "Signal Strength",
+              "value": "-48 dBm (very close)",
+              "highlight": true
+            },
+            {
+              "key": "Estimated Distance",
+              "value": "Under 10 meters"
+            },
+            {
+              "key": "Nearest Unit",
+              "value": "Flat 4B",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "id": "meta_timing",
+          "label": "Connection Timing",
+          "detail": "Device connected exactly at midnight every night \u2014 suggesting an automated scheduled task, not casual browsing.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": null,
+          "rows": [
+            {
+              "key": "First Connection",
+              "value": "12:00 AM (\u00b12 min)"
+            },
+            {
+              "key": "Pattern",
+              "value": "Nightly, 18 consecutive days"
+            },
+            {
+              "key": "Disconnect Time",
+              "value": "~3:00 AM"
+            }
+          ]
+        },
+        {
+          "id": "meta_other_device",
+          "label": "Second Unknown Device \u2014 Flat 401",
+          "detail": "Router logs also show a second unregistered device (MAC: A8:54:B2:11:CC:04) connecting briefly on 3 occasions between 1\u20132 AM. This MAC resolves to an Apple iPhone, not a laptop. The device connected for under 4 minutes each time and downloaded minimal data \u2014 likely a phone checking notifications while its owner was awake. This device is from Flat 401, not Flat 302. It is not responsible for the sustained 3.8GB nightly downloads.",
+          "isKeyEvidence": false,
+          "pointsToSuspect": "flat401_resident",
+          "rows": [
+            {
+              "key": "MAC",
+              "value": "A8:54:B2:11:CC:04"
+            },
+            {
+              "key": "Device Type",
+              "value": "Apple iPhone (OUI match)"
+            },
+            {
+              "key": "Sessions",
+              "value": "3 brief connections, <4 min each"
+            },
+            {
+              "key": "Data Used",
+              "value": "~120MB total \u2014 not the culprit",
+              "highlight": true
+            }
+          ],
+          "irrelevantReason": "This device is from a different flat and used minimal data. The sustained high-volume theft is entirely attributable to NEIL-LAPTOP from Flat 302."
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_unknown",
+          "label": "Unknown Device IP",
+          "detail": "IP 192.168.0.109 was dynamically assigned to the unauthorized device. All large download traffic routes through this IP.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "neil_v",
+          "rows": [
+            {
+              "key": "Assigned IP",
+              "value": "192.168.0.109",
+              "highlight": true
+            },
+            {
+              "key": "MAC Address",
+              "value": "44:D9:E7:2A:BC:01",
+              "highlight": true
+            },
+            {
+              "key": "First Seen",
+              "value": "18 days ago"
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+  "timeline": [
+    {
+      "time": "Day 1 \u2014 12:00 AM",
+      "title": "First Unauthorized Connection",
+      "description": "Unknown device joins home WiFi",
+      "severity": "medium"
+    },
+    {
+      "time": "Nightly",
+      "title": "Repeated Access",
+      "description": "Device connects every night, 12\u20133 AM",
+      "severity": "high"
+    },
+    {
+      "time": "Day 18",
+      "title": "Family Notices Slowdown",
+      "description": "Internet speed drops significantly during evening",
+      "severity": "medium"
+    },
+    {
+      "time": "Day 18 \u2014 Afternoon",
+      "title": "Network Scan Run",
+      "description": "Family runs scan, finds unknown device",
+      "severity": "high"
+    },
+    {
+      "time": "Day 18 \u2014 Evening",
+      "title": "Case Opened",
+      "description": "Incident reported for investigation",
+      "severity": "critical"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "neil_v",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "file_routerlog",
+    "file_maclookup",
+    "meta_signal",
+    "ip_unknown",
+    "file_devicename"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Case Solved!",
+      "subtitle": "Neil V identified as the WiFi thief.",
+      "label": "CASE CLOSED",
+      "xp": 8
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_3",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect but thin evidence.",
+      "label": "PARTIAL",
+      "xp": 2
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "The real culprit was Neil V.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

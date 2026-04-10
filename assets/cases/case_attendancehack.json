@@ -1,0 +1,352 @@
+{
+  "id": "case_attendancehack",
+  "title": "Silent Attendance Hack",
+  "shortDescription": "College Attendance Manipulation",
+  "difficulty": "medium",
+  "theme": "System Tampering",
+  "estimatedDuration": "30\u201340 min",
+  "caseNumber": "2001",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "Twelve students at a Mumbai engineering college suddenly show 100% attendance \u2014 despite multiple verified absences.\n\nThe college attendance portal was accessed and records altered over three nights.\n\nAn inside job is suspected.",
+    "missionText": "Your Mission:\n\n\u203a Identify who altered the attendance records\n\n\u203a Find which credentials were used\n\n\u203a Collect at least 3 correct evidences\n\n\u203a Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "tanmay_d",
+      "name": "Tanmay D",
+      "role": "Student \u2014 Computer Science",
+      "department": "Engineering College \u2014 Year 3",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "digitalFootprint": {
+        "ipActivity": "10.0.1.77 \u2014 1:00\u20132:30 AM",
+        "deviceUsage": "TANMAY-LAPTOP \u2014 3 consecutive nights",
+        "locationTrace": "College Hostel WiFi \u2014 Block C",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "CS student with SQL knowledge. Accessed the attendance database directly using stolen faculty credentials. Charged 500 rupees per student for the service.",
+      "image": "assets/avatars/tanmay_d.png",
+      "description": "Tanmay D is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "prof_mehta",
+      "name": "Prof. Mehta",
+      "role": "Faculty \u2014 Computer Science",
+      "department": "Engineering College \u2014 CS Dept",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.0.1.5 \u2014 9:00 AM\u20135:00 PM",
+        "deviceUsage": "Faculty Terminal \u2014 daytime only",
+        "locationTrace": "Faculty Room, CS Block",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Credentials were stolen from Prof. Mehta's unattended workstation. Professor had no knowledge of the breach.",
+      "image": "assets/avatars/prof_mehta.png",
+      "description": "Prof. Mehta is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "admin_staff",
+      "name": "Rekha P",
+      "role": "Exam Cell Administrator",
+      "department": "Engineering College \u2014 Admin",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.0.1.3 \u2014 10:00 AM\u20134:00 PM",
+        "deviceUsage": "Admin Terminal \u2014 business hours",
+        "locationTrace": "Admin Office",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Has portal access but no motive. Activity confined to business hours. No nighttime logins from her credentials.",
+      "image": "assets/avatars/admin_staff.png",
+      "description": "Rekha P is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "rohan_s",
+      "name": "Rohan S",
+      "role": "Student \u2014 Mechanical Engineering",
+      "department": "Engineering College \u2014 Year 3",
+      "riskLevel": "low",
+      "isGuilty": false,
+      "digitalFootprint": {
+        "ipActivity": "10.0.1.144 \u2014 11:00 PM",
+        "deviceUsage": "Personal Phone \u2014 social media only",
+        "locationTrace": "College Hostel \u2014 Block A",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Was one of the 12 beneficiaries \u2014 paid Tanmay for the service. Did not perform the hack himself.",
+      "image": "assets/avatars/rohan_s.png",
+      "description": "Rohan S is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "chat",
+      "label": "Chat Logs",
+      "icon": "chat_bubble_outline",
+      "evidenceType": "chat",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "chat_offer",
+          "label": "Need attendance fixed? \u20b9500 per subject. DM me.",
+          "sender": "Tanmay D",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Posted in a college WhatsApp group 4 days before the breach. Direct solicitation for the illegal service.",
+          "pointsToSuspect": "tanmay_d"
+        },
+        {
+          "id": "chat_confirm",
+          "label": "Done bro. Check portal tomorrow morning.",
+          "sender": "Tanmay D",
+          "isKeyEvidence": true,
+          "isSuspect": true,
+          "detail": "Sent to 12 different students over 3 nights after each batch of changes was made.",
+          "pointsToSuspect": "tanmay_d"
+        },
+        {
+          "id": "chat_payment",
+          "label": "Sending \u20b9500 now. Change my attendance for Networks subject.",
+          "sender": "Rohan S",
+          "isKeyEvidence": false,
+          "isSuspect": false,
+          "detail": "Rohan S was a customer \u2014 not the perpetrator. Shows demand existed but does not link to the actual breach.",
+          "pointsToSuspect": null
+        },
+        {
+          "id": "chat_offer_anon",
+          "label": "i can get your attendance sorted. 500 per subject. dm me.",
+          "sender": "Unknown Student (college forum, anonymous post)",
+          "isKeyEvidence": false,
+          "isSuspect": true,
+          "detail": "Post found on the college's unofficial student forum, timestamped 2 weeks before the breach. The post advertises attendance manipulation for \u20b9500 per subject. The post account was deleted. However, Tanmay D's modification affected only his own records \u2014 not a paid service pattern. Also the modification method used DB-level SQL access, far beyond what a forum tout would offer.",
+          "pointsToSuspect": "unknown_student",
+          "irrelevantReason": "This is a separate actor offering a different (manual) service. The database-level SQL attack on Tanmay D's records requires internal credential access \u2014 not consistent with a paid forum service."
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "icon": "folder_outlined",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_dblog",
+          "label": "attendance_db_access_log.txt",
+          "detail": "Database server access log for the college's student information system (SIS-DB-01). Three separate logins were recorded under Prof. Mehta's credential set: 01:14 AM, 01:22 AM, and 01:47 AM. Each session lasted between 4 and 11 minutes. Prof. Mehta's registered login devices are a faculty-issued laptop (IP 10.0.1.44) and his home broadband (IP 49.204.xx.xx). All three 1 AM sessions originated from IP 10.20.33.41 \u2014 the hostel block C WiFi gateway, an address not associated with any faculty member. The sessions did not trigger the SIS anomaly alert because the IP was within the college's internal subnet. The credential set was last changed 6 months ago; Prof. Mehta confirmed he has not changed it since.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "tanmay_d",
+          "metadata": {
+            "size": "0.4 MB",
+            "modifier": "DB System",
+            "modifiedAt": "Auto-generated"
+          }
+        },
+        {
+          "id": "file_sqlqueries",
+          "label": "executed_queries.sql",
+          "detail": "Database query log showing 36 UPDATE statements executed on the student_attendance table during the breach window. Each query follows the pattern: UPDATE attendance SET status='P' WHERE student_id='TD-2021-047' AND date='[date]'. Student ID TD-2021-047 corresponds to Tanmay D. Dates modified span the last 3 months \u2014 converting 'A' (absent) entries to 'P' (present) and 'L' (late) to 'P'. The attendance threshold for exam eligibility at this institution is 75%. Tanmay's pre-modification attendance was 58% \u2014 below the threshold. Post-modification: 81% \u2014 now eligible. The queries were executed in batches of 12, with a 6-second pause between batches, consistent with a script with a rate-limiting delay rather than manual entry. No other student's records were modified.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "tanmay_d",
+          "metadata": {
+            "size": "0.1 MB",
+            "modifier": "DB System",
+            "modifiedAt": "Auto-generated"
+          }
+        }
+      ],
+      "hiddenItem": {
+        "id": "file_hostelwifi",
+        "label": "hostel_wifi_log.txt",
+        "detail": "Hostel network DHCP and session log for Block C WiFi (gateway 10.20.33.41). At 01:11 AM, device hostname 'TANMAY-LAPTOP' was assigned lease 10.20.33.87. The device remained connected until 02:03 AM \u2014 covering the entire window of SIS database access. The device's MAC address resolves to an Intel Wi-Fi 6 AX201 adapter \u2014 consistent with a mid-range student laptop. Tanmay D's room is in Block C, Room 314, confirmed by hostel admission records. The DHCP lease timestamp predates the first SIS login by 3 minutes, consistent with the time needed to open a laptop, connect to WiFi, and launch the database tool. No other device in Block C was active on the SIS port during this window.",
+        "isKeyEvidence": true,
+        "pointsToSuspect": "tanmay_d",
+        "unlockedByMinigame": "hostel_decode",
+        "metadata": {
+          "size": "0.2 MB",
+          "modifier": "Hostel Network",
+          "modifiedAt": "Auto-generated"
+        }
+      },
+      "minigame": {
+        "id": "hostel_decode",
+        "type": "ip_trace",
+        "title": "Trace the Breach IP",
+        "hint": "One of these IPs accessed the database from the hostel network. Find it.",
+        "solution": "10.20.33.41",
+        "decoys": [
+          "192.168.1.1",
+          "172.16.0.5",
+          "10.0.0.254",
+          "10.20.33.41",
+          "192.168.100.10"
+        ],
+        "maxHints": 3,
+        "hints": [
+          "Look at the subnet \u2014 hostel networks use private 10.x.x.x ranges. The gateway will be on 10.20.x.x.",
+          "Block C is the third block \u2014 that means the third octet is 33. You're looking for 10.20.33.x",
+          "The gateway IP ends in .41 \u2014 type: 10.20.33.41"
+        ],
+        "onSuccess": {
+          "unlocksHiddenItem": "file_credential_dump",
+          "message": "BREAKTHROUGH \u2014 hostel_wifi_log.txt confirmed. TANMAY-LAPTOP was connected from Block C at exactly the time of the database breach. Physical location is now proven."
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Metadata",
+      "icon": "data_object",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_credentials",
+          "label": "Stolen Credential Source",
+          "detail": "Prof. Mehta's credentials were captured via a keylogger installed on the faculty room computer 6 days before the breach. Keylogger file matches software found on Tanmay D's USB drive.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "tanmay_d",
+          "rows": [
+            {
+              "key": "Credentials Used",
+              "value": "Prof. Mehta (stolen)",
+              "highlight": true
+            },
+            {
+              "key": "Capture Method",
+              "value": "Keylogger on faculty PC",
+              "highlight": true
+            },
+            {
+              "key": "Keylogger Match",
+              "value": "Found on Tanmay D's USB",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "ip",
+      "label": "IP Traces",
+      "icon": "wifi",
+      "evidenceType": "ip",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "ip_hostel",
+          "label": "Intrusion Source IP",
+          "detail": "IP 10.0.1.77 originates from the college hostel network \u2014 Block C, Room 312. That room is assigned to Tanmay D.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "tanmay_d",
+          "rows": [
+            {
+              "key": "IP Address",
+              "value": "10.0.1.77",
+              "highlight": true
+            },
+            {
+              "key": "Network",
+              "value": "College Hostel \u2014 Block C"
+            },
+            {
+              "key": "Room Assignment",
+              "value": "Room 312 \u2014 Tanmay D",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+  "timeline": [
+    {
+      "time": "6 Days Prior",
+      "title": "Keylogger Installed",
+      "description": "Keylogger placed on Prof. Mehta's faculty PC",
+      "severity": "high"
+    },
+    {
+      "time": "4 Days Prior",
+      "title": "Service Advertised",
+      "description": "Tanmay posts offer in college WhatsApp group",
+      "severity": "medium"
+    },
+    {
+      "time": "Night 1 \u2014 1:14 AM",
+      "title": "First DB Intrusion",
+      "description": "12 attendance records altered \u2014 batch 1",
+      "severity": "critical"
+    },
+    {
+      "time": "Night 2 \u2014 1:22 AM",
+      "title": "Second Intrusion",
+      "description": "14 more records altered",
+      "severity": "critical"
+    },
+    {
+      "time": "Night 3 \u2014 2:07 AM",
+      "title": "Third Intrusion",
+      "description": "Final 10 records altered \u2014 operation complete",
+      "severity": "critical"
+    },
+    {
+      "time": "Morning After",
+      "title": "Students Verify Changes",
+      "description": "12 students confirm their attendance is now 100%",
+      "severity": "medium"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "tanmay_d",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "chat_offer",
+    "chat_confirm",
+    "file_dblog",
+    "file_sqlqueries",
+    "meta_credentials",
+    "ip_hostel",
+    "file_hostelwifi"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Case Solved!",
+      "subtitle": "Tanmay D exposed as the attendance hacker.",
+      "label": "CASE CLOSED",
+      "xp": 10
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_3",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect but thin evidence.",
+      "label": "PARTIAL",
+      "xp": 3
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "The real culprit was Tanmay D.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}

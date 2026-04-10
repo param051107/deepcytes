@@ -1,0 +1,535 @@
+{
+  "id": "case_midnight_timeline",
+  "title": "The Midnight Timeline",
+  "shortDescription": "File System Timeline Reconstruction",
+  "difficulty": "medium",
+  "theme": "File Activity Analysis",
+  "estimatedDuration": "35–45 min",
+  "caseNumber": "2007",
+  "status": "Locked",
+  "tutorialEnabled": false,
+  "briefing": {
+    "incidentSummary": "A company's internal monitoring system flagged suspicious activity on an employee's laptop.\n\nConfidential files were accessed at 2:00 AM — while the office was closed and no one was supposed to be working.\n\nThe laptop was seized and a forensic disk image was created. No obvious malware. No signs of remote access at first glance.\n\nBut the file system timestamps don't lie. Something happened at 2 AM — and someone was responsible.",
+    "missionText": "Your Mission:\n\n› Analyse file timestamps to isolate the 2 AM activity cluster\n\n› Reconstruct the exact sequence of events during the breach window\n\n› Determine whether access was local or remote\n\n› Collect at least 3 correct evidences\n\n› Flag the right suspect"
+  },
+  "suspects": [
+    {
+      "id": "employee",
+      "name": "Employee (Laptop Owner)",
+      "role": "Senior Analyst",
+      "department": "Strategy Department",
+      "riskLevel": "high",
+      "isGuilty": true,
+      "suspicionBaseline": 30,
+      "suspicionTrack": [
+        {
+          "phase": 1,
+          "delta": 20,
+          "reason": "Primary user of the laptop — credentials used for the 01:55 login"
+        },
+        {
+          "phase": 2,
+          "delta": 25,
+          "reason": "File access and modification sequence matches a manual working session"
+        },
+        {
+          "phase": 3,
+          "delta": 30,
+          "reason": "No remote access confirmed — physical presence or credential sharing required"
+        },
+        {
+          "phase": "final",
+          "label": "High"
+        }
+      ],
+      "digitalFootprint": {
+        "ipActivity": "192.168.1.104 — local network only, no VPN",
+        "deviceUsage": "Laptop STRAT-LAP-09 — sole assigned user",
+        "locationTrace": "Home network SSID — residential ISP IP",
+        "vpnCheck": "No VPN or RDP session detected at 01:55"
+      },
+      "profileNotes": "Sole assigned user of STRAT-LAP-09. The 01:55 login used their domain credentials from a residential IP matching their registered home address. Files accessed and modified belong exclusively to their project portfolio. No VPN or remote desktop session was active — the machine was operated locally. The employee claims they were asleep and did not access the laptop. However, no other individual is confirmed to have had physical access to the device.",
+      "image": "assets/avatars/employee.png",
+      "description": "Employee (Laptop Owner) is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "it_admin",
+      "name": "IT Administrator",
+      "role": "System Administrator",
+      "department": "IT Department",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "suspicionBaseline": 30,
+      "suspicionTrack": [
+        {
+          "phase": 1,
+          "delta": 10,
+          "reason": "Has system-level access and could theoretically initiate a remote session"
+        },
+        {
+          "phase": 2,
+          "delta": 5,
+          "reason": "No RDP or admin remote session logged to STRAT-LAP-09 at the relevant time"
+        },
+        {
+          "phase": 3,
+          "delta": -15,
+          "reason": "Remote access test confirms no admin session was active at 01:55"
+        },
+        {
+          "phase": "final",
+          "label": "Low"
+        }
+      ],
+      "digitalFootprint": {
+        "ipActivity": "10.0.0.5 — corporate network, business hours",
+        "deviceUsage": "Admin console — no remote session to STRAT-LAP-09 logged",
+        "locationTrace": "IT Department — no after-hours badge entry",
+        "vpnCheck": "No admin VPN session to target machine"
+      },
+      "profileNotes": "Has administrative remote access capability but no session to STRAT-LAP-09 is logged during the 2 AM window. Building access logs confirm the IT Administrator did not enter the office that night. Cannot have operated the laptop physically.",
+      "image": "assets/avatars/it_admin.png",
+      "description": "IT Administrator is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "remote_attacker",
+      "name": "Remote Attacker",
+      "role": "Unknown External Actor",
+      "department": "External",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "suspicionBaseline": 30,
+      "suspicionTrack": [
+        {
+          "phase": 1,
+          "delta": 15,
+          "reason": "Unusual after-hours access always warrants consideration of external intrusion"
+        },
+        {
+          "phase": 2,
+          "delta": 10,
+          "reason": "File modification pattern is consistent with a human-operated session, not automated exfiltration"
+        },
+        {
+          "phase": 3,
+          "delta": -20,
+          "reason": "No VPN, RDP, or inbound network session detected — remote access conclusively eliminated"
+        },
+        {
+          "phase": "final",
+          "label": "Very Low — eliminated by network analysis"
+        }
+      ],
+      "digitalFootprint": {
+        "ipActivity": "No external IPs detected on STRAT-LAP-09 at 01:55",
+        "deviceUsage": "No RDP, SSH, or VPN tunnel active",
+        "locationTrace": "Unknown — no network presence confirmed",
+        "vpnCheck": "No VPN detected"
+      },
+      "profileNotes": "Network logs and the remote access test both confirm no inbound connection was active during the 2 AM window. A remote attacker would require a VPN tunnel, RDP session, or other network channel — none of which are present. The session was conducted locally on the physical device.",
+      "image": "assets/avatars/remote_attacker.png",
+      "description": "Remote Attacker is a person of interest in this case. Their motives and involvement remain under investigation."
+    },
+    {
+      "id": "insider_credential",
+      "name": "Credential Sharing — Unknown Party",
+      "role": "Unknown — Possible Shared-Credential Actor",
+      "department": "Unknown",
+      "riskLevel": "medium",
+      "isGuilty": false,
+      "suspicionBaseline": 30,
+      "suspicionTrack": [
+        {
+          "phase": 1,
+          "delta": 15,
+          "reason": "Employee denies access — raises possibility of shared or borrowed credentials"
+        },
+        {
+          "phase": 2,
+          "delta": 10,
+          "reason": "Physical access to the laptop would be required given no remote session"
+        },
+        {
+          "phase": 3,
+          "delta": 5,
+          "reason": "No evidence of a third party present at the residential address — remains unconfirmed"
+        },
+        {
+          "phase": "final",
+          "label": "Moderate — cannot be fully ruled out without further investigation"
+        }
+      ],
+      "digitalFootprint": {
+        "ipActivity": "Same residential IP as employee — local device",
+        "deviceUsage": "STRAT-LAP-09 — credentials matched employee account",
+        "locationTrace": "Employee's registered home address",
+        "vpnCheck": "No VPN"
+      },
+      "profileNotes": "If the employee genuinely was not operating the laptop, a third party with physical access to the device and knowledge of the login credentials would be required. No evidence currently confirms or eliminates a household member or guest. Remains a secondary hypothesis pending further investigation.",
+      "image": "assets/avatars/insider_credential.png",
+      "description": "Credential Sharing — Unknown Party is a person of interest in this case. Their motives and involvement remain under investigation."
+    }
+  ],
+  "evidencePanels": [
+    {
+      "id": "timestamps",
+      "label": "File Timestamp Records",
+      "icon": "schedule",
+      "evidenceType": "meta",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "meta_timestamps",
+          "label": "File Timestamp Analysis — 2 AM Activity Cluster",
+          "detail": "File system timestamp analysis of STRAT-LAP-09 reveals two confidential documents with anomalous last-modified and last-accessed times clustering around 2:00 AM. report_draft.docx — Created 21:10, Last Modified 01:58, Last Accessed 02:01. budget_plan.xlsx — Created 20:45, Last Modified 02:03, Last Accessed 02:04. Both files were created during normal working hours but accessed and modified well after midnight. Neither file had been touched since their creation date until this event. The modification of both files — not just read access — indicates active editing, not passive browsing.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "employee",
+          "rows": [
+            {
+              "key": "report_draft.docx — Created",
+              "value": "21:10",
+              "highlight": false
+            },
+            {
+              "key": "report_draft.docx — Modified",
+              "value": "01:58",
+              "highlight": true
+            },
+            {
+              "key": "report_draft.docx — Accessed",
+              "value": "02:01",
+              "highlight": true
+            },
+            {
+              "key": "budget_plan.xlsx — Created",
+              "value": "20:45",
+              "highlight": false
+            },
+            {
+              "key": "budget_plan.xlsx — Modified",
+              "value": "02:03",
+              "highlight": true
+            },
+            {
+              "key": "budget_plan.xlsx — Accessed",
+              "value": "02:04",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": {
+        "id": "timestamp_detector",
+        "type": "timestamp_anomaly",
+        "title": "Timestamp Anomaly Detector",
+        "description": "Compare the Created, Modified, and Accessed timestamps across both files. Flag all timestamps that fall within the suspicious 2 AM activity window (01:50–02:10).",
+        "files": [
+          {
+            "name": "report_draft.docx",
+            "timestamps": [
+              {
+                "field": "Created",
+                "value": "21:10",
+                "isSuspicious": false
+              },
+              {
+                "field": "Modified",
+                "value": "01:58",
+                "isSuspicious": true
+              },
+              {
+                "field": "Accessed",
+                "value": "02:01",
+                "isSuspicious": true
+              }
+            ]
+          },
+          {
+            "name": "budget_plan.xlsx",
+            "timestamps": [
+              {
+                "field": "Created",
+                "value": "20:45",
+                "isSuspicious": false
+              },
+              {
+                "field": "Modified",
+                "value": "02:03",
+                "isSuspicious": true
+              },
+              {
+                "field": "Accessed",
+                "value": "02:04",
+                "isSuspicious": true
+              }
+            ]
+          }
+        ],
+        "hint": "The suspicious window is 01:50 to 02:10. Any timestamp within that range should be flagged.",
+        "maxHints": 2,
+        "hints": [
+          "Created timestamps are normal — the files existed before tonight. Focus on Modified and Accessed fields.",
+          "Four timestamps fall inside the 2 AM window: Modified and Accessed for both files."
+        ],
+        "onSuccess": {
+          "message": "ANOMALY CONFIRMED — Four timestamps cluster tightly in the 01:58–02:04 window. Both files were actively edited, not just opened. This is a working session, not a passive read.",
+          "unlocksPanel": "activity_timeline"
+        }
+      }
+    },
+    {
+      "id": "accessed_docs",
+      "label": "Accessed Documents",
+      "icon": "description",
+      "evidenceType": "files",
+      "unlockedBy": null,
+      "items": [
+        {
+          "id": "file_accessed",
+          "label": "Accessed Document Records — Confidential Files",
+          "detail": "Both files accessed during the 2 AM window are classified as confidential. report_draft.docx contains draft findings from an ongoing internal strategy review — marked for senior management only. budget_plan.xlsx contains department-level budget allocations and projected headcount for the next fiscal year — restricted access, finance and C-suite only. The employee has legitimate access to both documents by role. However, accessing and editing confidential documents at 2 AM without business justification or prior notification is a policy violation regardless of access rights.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "employee",
+          "rows": [
+            {
+              "key": "report_draft.docx",
+              "value": "Internal strategy review — Senior Management Only",
+              "highlight": true
+            },
+            {
+              "key": "budget_plan.xlsx",
+              "value": "Budget allocations — Finance and C-suite restricted",
+              "highlight": true
+            },
+            {
+              "key": "Employee Access Rights",
+              "value": "Authorised by role",
+              "highlight": false
+            },
+            {
+              "key": "After-Hours Policy",
+              "value": "Accessing restricted files outside hours requires notification — none filed",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    },
+    {
+      "id": "activity_timeline",
+      "label": "System Activity Timeline",
+      "icon": "timeline",
+      "evidenceType": "meta",
+      "unlockedBy": "timestamp_detector",
+      "items": [
+        {
+          "id": "meta_activity",
+          "label": "System Activity Log — 01:55–02:06",
+          "detail": "System event logs for STRAT-LAP-09 record the following sequence: 01:55 — Domain login: CORP\\sanalyst (employee account). 02:01 — report_draft.docx opened in Microsoft Word. 02:03 — budget_plan.xlsx opened in Microsoft Excel. 02:03 — report_draft.docx saved (modified). 02:04 — budget_plan.xlsx saved (modified). 02:06 — Both applications closed. The login preceded all file activity by 6 minutes, consistent with a user settling into a working session. The save events confirm active editing. The orderly open-edit-save-close sequence is characteristic of deliberate manual operation rather than automated or scripted access.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "employee",
+          "rows": [
+            {
+              "key": "01:55",
+              "value": "Domain login — CORP\\sanalyst",
+              "highlight": true
+            },
+            {
+              "key": "02:01",
+              "value": "report_draft.docx opened",
+              "highlight": false
+            },
+            {
+              "key": "02:03",
+              "value": "budget_plan.xlsx opened / report_draft.docx saved",
+              "highlight": false
+            },
+            {
+              "key": "02:04",
+              "value": "budget_plan.xlsx saved",
+              "highlight": false
+            },
+            {
+              "key": "02:06",
+              "value": "All applications closed",
+              "highlight": false
+            }
+          ]
+        }
+      ],
+      "minigame": {
+        "id": "event_sequence_sorter",
+        "type": "event_sort",
+        "title": "Event Sequence Sorter",
+        "description": "Arrange the system login, file open, file modification, and file close events in the correct chronological order to reconstruct the full 2 AM session.",
+        "events": [
+          {
+            "id": "ev_login",
+            "label": "Domain login — CORP\\sanalyst",
+            "time": "01:55"
+          },
+          {
+            "id": "ev_open_report",
+            "label": "report_draft.docx opened",
+            "time": "02:01"
+          },
+          {
+            "id": "ev_open_budget",
+            "label": "budget_plan.xlsx opened",
+            "time": "02:03"
+          },
+          {
+            "id": "ev_save_report",
+            "label": "report_draft.docx saved (modified)",
+            "time": "02:03"
+          },
+          {
+            "id": "ev_save_budget",
+            "label": "budget_plan.xlsx saved (modified)",
+            "time": "02:04"
+          },
+          {
+            "id": "ev_close",
+            "label": "All applications closed",
+            "time": "02:06"
+          }
+        ],
+        "solution_order": [
+          "ev_login",
+          "ev_open_report",
+          "ev_open_budget",
+          "ev_save_report",
+          "ev_save_budget",
+          "ev_close"
+        ],
+        "hint": "Use the timestamps to place each event in order. The login always comes first.",
+        "maxHints": 2,
+        "hints": [
+          "Start with the login at 01:55. Everything else follows chronologically from there.",
+          "Both files were opened before either was saved. The close event is always last at 02:06."
+        ],
+        "onSuccess": {
+          "message": "SESSION RECONSTRUCTED — Login → open two files → edit and save both → close. This is an 11-minute deliberate working session at 2 AM. The sequence rules out accidental access or automated scripts.",
+          "unlocksPanel": "network_check"
+        }
+      }
+    },
+    {
+      "id": "network_check",
+      "label": "Remote Access Analysis",
+      "icon": "wifi_off",
+      "evidenceType": "ip",
+      "unlockedBy": "event_sequence_sorter",
+      "items": [
+        {
+          "id": "ip_no_remote",
+          "label": "Remote vs Local Access — No External Session Detected",
+          "detail": "Network traffic analysis of STRAT-LAP-09 during the 01:50–02:10 window confirms: no VPN tunnel was active, no RDP inbound connection was recorded, no SSH session was established, and no remote management tool (TeamViewer, AnyDesk, etc.) was running. The machine was connected to a residential WiFi network (SSID: HOME-NET-07) via the employee's registered home broadband. The IP address (192.168.1.104) is a local NAT address consistent with a home router. The session was conducted locally — meaning someone physically present at the device performed the activity.",
+          "isKeyEvidence": true,
+          "pointsToSuspect": "employee",
+          "rows": [
+            {
+              "key": "VPN Active",
+              "value": "NO",
+              "highlight": true
+            },
+            {
+              "key": "RDP Session",
+              "value": "NO",
+              "highlight": true
+            },
+            {
+              "key": "Remote Management Tool",
+              "value": "NO",
+              "highlight": true
+            },
+            {
+              "key": "Network",
+              "value": "Residential WiFi — HOME-NET-07",
+              "highlight": false
+            },
+            {
+              "key": "Session Type",
+              "value": "LOCAL — physical device operation confirmed",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "minigame": null
+    }
+  ],
+  "timeline": [
+    {
+      "time": "20:45–21:10",
+      "title": "Files Created — Normal Hours",
+      "description": "report_draft.docx and budget_plan.xlsx created during standard working hours. No prior after-hours access.",
+      "severity": "low"
+    },
+    {
+      "time": "01:55",
+      "title": "Late-Night Login",
+      "description": "Domain login recorded on STRAT-LAP-09 using employee credentials. Residential IP — local device.",
+      "severity": "critical"
+    },
+    {
+      "time": "02:01–02:04",
+      "title": "Confidential Files Accessed and Modified",
+      "description": "Both restricted documents opened, edited, and saved within a 3-minute window.",
+      "severity": "critical"
+    },
+    {
+      "time": "02:06",
+      "title": "Applications Closed",
+      "description": "Word and Excel closed. Session ends. No further system activity recorded.",
+      "severity": "high"
+    },
+    {
+      "time": "Morning",
+      "title": "Monitoring Alert Triggered",
+      "description": "Company monitoring system flags after-hours file access. IT notified. Laptop seized for forensic imaging.",
+      "severity": "medium"
+    }
+  ],
+  "winCondition": {
+    "guiltySuspectId": "employee",
+    "minCorrectEvidence": 3
+  },
+  "correctEvidenceIds": [
+    "meta_timestamps",
+    "file_accessed",
+    "meta_activity",
+    "ip_no_remote"
+  ],
+  "outcomes": {
+    "perfect": {
+      "condition": "correct_suspect_and_evidence_gte_3",
+      "title": "Case Solved!",
+      "subtitle": "The laptop owner confirmed — conducted an unauthorised 2 AM working session on restricted files with no remote access possible.",
+      "label": "CASE CLOSED",
+      "xp": 10
+    },
+    "partial": {
+      "condition": "correct_suspect_and_evidence_lt_3",
+      "title": "Insufficient Evidence",
+      "subtitle": "Correct suspect, but the timeline and remote access elimination need to be fully documented.",
+      "label": "PARTIAL",
+      "xp": 3
+    },
+    "wrongAccusation": {
+      "condition": "wrong_suspect",
+      "title": "Wrong Suspect",
+      "subtitle": "Network analysis eliminated the remote attacker. The session was local — pointing to the laptop owner.",
+      "label": "CASE FAILED",
+      "xp": 0
+    },
+    "coldCase": {
+      "condition": "correct_suspect_and_evidence_eq_0",
+      "title": "Case Gone Cold",
+      "subtitle": "No evidence collected. The 2 AM session goes unexplained.",
+      "label": "COLD CASE",
+      "xp": 0
+    }
+  }
+}
